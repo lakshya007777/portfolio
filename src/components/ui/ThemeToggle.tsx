@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(document.documentElement.classList.contains('dark'))
+  const [dark, setDark] = useState(false)
+  useEffect(() => setDark(document.documentElement.classList.contains('dark')), [])
   function toggle() {
     document.documentElement.classList.toggle('dark', !dark)
     setDark(!dark)

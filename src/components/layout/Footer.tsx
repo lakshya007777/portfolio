@@ -4,7 +4,7 @@ import { site } from '../../data/site'
 export function Footer() {
   return (
     <footer className="wrap">
-      <span>© {new Date().getFullYear()} {site.displayName}</span>
+      <span suppressHydrationWarning>© {new Date().getFullYear()} {site.displayName}</span>
       <a href="#home">Back to top <ArrowUp size={16} /></a>
     </footer>
   )

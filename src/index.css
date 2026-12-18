@@ -127,6 +127,18 @@ h1 { font-size: min(5.65vw, 80px); line-height: 1.06; letter-spacing: -.052em; }
 .tags { gap: 7px; flex-wrap: wrap; }
 .tags span { padding: 5px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; color: var(--color-text-secondary); background: var(--color-page); }
 .project h3 { margin: 18px 0 9px; }
+.project h3 a:hover { color: var(--color-accent); }
+.case { max-width: 780px; }
+.case article { padding-block: clamp(32px, 6vw, 76px); }
+.case h1 { margin: 12px 0 18px; font-size: clamp(38px, 6vw, 74px); }
+.case h2 { font-size: clamp(24px, 3vw, 32px); margin: 36px 0 10px; letter-spacing: -.035em; }
+.case article p { font-size: clamp(16px, 2vw, 18px); }
+.case article .case-lead { font-size: clamp(19px, 2.5vw, 24px); }
+.case .tags { margin: 20px 0 32px; }
+.case .tags span { background: var(--color-surface); }
+.case img { width: 100%; aspect-ratio: 2; object-fit: contain; background: #111; border-radius: 18px; }
+.case .actions { margin-top: 38px; }
+.case footer { display: flex; justify-content: space-between; border-top: 1px solid var(--color-border); }
 .project p, .timeline p { font-size: 15px; }
 .project h4 { margin-block: 10px 3px; font-weight: 800; }
 .project details { margin-top: 16px; }

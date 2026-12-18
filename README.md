@@ -28,6 +28,12 @@ The hero uses `public/portrait.webp` and the About section uses `public/about-ph
 
 For the hero, use a transparent portrait around 1000 × 1420 pixels.
 
+## Search and sharing
+
+`npm run build` renders the homepage and each `/projects/<slug>/` page into HTML. It also generates `dist/sitemap.xml` and `dist/llms.txt` from the same project data. Use `npm run preview` to inspect production HTML and metadata. Keep published project slugs stable.
+
+The canonical domain is set in `src/data/site.ts`. If it changes, update the sitemap address in `public/robots.txt` too. Keep the trailing slash setting in `vercel.json` consistent with the generated URLs.
+
 ## Deploy
 
 Static output is in `dist/` after `npm run build`. Deploy to Vercel, Netlify, or GitHub Pages.

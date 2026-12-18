@@ -12,7 +12,7 @@ function ProjectCard({ project }: { project: Project }) {
       </a>
       <div className="project-body">
         <div className="tags">{project.stack.map(skill => <span key={skill}>{skill}</span>)}</div>
-        <h3>{project.title}</h3>
+        <h3><a href={'/projects/' + project.slug + '/'}>{project.title}</a></h3>
         <p>{project.description}</p>
         <details>
           <summary>Case study <Plus size={17} /></summary>
@@ -20,6 +20,7 @@ function ProjectCard({ project }: { project: Project }) {
           <p>{project.challenge}</p>
           <h4>How it works</h4>
           <p>{project.solution}</p>
+          <a className="inline-link mt-3" href={'/projects/' + project.slug + '/'}>Read the full case study <ArrowUpRight size={16} /></a>
         </details>
         <div className="project-links">
           {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16} /></a>}
