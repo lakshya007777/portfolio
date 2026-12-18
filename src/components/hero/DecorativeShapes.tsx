@@ -1,19 +1,10 @@
 export function DecorativeShapes() {
   return (
-    <>
-      {/* Very subtle background gradient orbs — barely visible, just adds depth */}
-      <div
-        className="pointer-events-none absolute -left-40 -top-20 hidden h-[500px] w-[500px] rounded-full bg-blue-50/40 blur-3xl lg:block"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-32 top-40 hidden h-[400px] w-[400px] rounded-full bg-blue-50/30 blur-3xl lg:block"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -bottom-20 left-1/3 hidden h-[350px] w-[350px] rounded-full bg-gray-100/50 blur-3xl lg:block"
-        aria-hidden
-      />
-    </>
+    <svg className="orbit" viewBox="0 0 520 540" aria-hidden="true">
+      <ellipse cx="260" cy="288" rx="265" ry="127" transform="rotate(-32 260 288)" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".65"/>
+      <circle cx="58" cy="308" r="6" fill="currentColor" />
+      <circle cx="451" cy="269" r="5" fill="currentColor" />
+      <path fill="currentColor" d="M95 96Q98 123 124 125Q98 128 95 154Q92 128 66 125Q92 122 95 96M135 89Q136 101 148 102Q136 104 135 116Q133 104 121 102Q133 101 135 89"/>
+    </svg>
   )
 }

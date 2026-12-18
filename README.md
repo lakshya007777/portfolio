@@ -20,13 +20,13 @@ npm run preview
 
 ## Customize content
 
-Edit [`src/data/site.ts`](src/data/site.ts) for name, bio, email, social links, projects, and services.
+Edit [`src/data/site.ts`](src/data/site.ts) for contact links, projects, skills and milestones. Set `email` and `resumeUrl` to show the optional email and résumé links. For a downloadable PDF, add it to `public` and use a path such as `/resume.pdf`. Edit the intro and biography in `src/components/hero/HeroIntro.tsx` and `src/components/sections/About.tsx`.
 
 ## Hero portrait
 
-Your photo lives at [`public/portrait.png`](public/portrait.png). Replace that file to update the hero and about sections — no code changes needed.
+The hero uses `public/portrait.webp` and the About section uses `public/about-photo.png`. The source images for the optimized WebP files are kept in `assets/originals`.
 
-Recommended size: ~800×1000px PNG with a clean or transparent background.
+For the hero, use a transparent portrait around 1000 × 1420 pixels.
 
 ## Deploy
 

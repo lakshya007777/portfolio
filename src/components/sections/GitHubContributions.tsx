@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react'
 import { SectionHeading } from '../ui/SectionHeading'
-import { FlowButton } from '../ui/FlowButton'
+import { site } from '../../data/site'
 
-const GITHUB_USERNAME = 'lakshya007777'
+const GITHUB_USERNAME = site.github.split('/').pop()
 const WEEKS_TO_SHOW = 52
 
 type DayData = {
@@ -103,15 +103,10 @@ function computeStats(weeks: WeekData[]): ContributionStats {
 }
 
 async function fetchContributions(): Promise<WeekData[]> {
-  // Use GitHub's contribution calendar from the profile page via a proxy/scraping approach
-  // We'll use the GitHub contributions API endpoint
-  const startDate = new Date()
-  startDate.setFullYear(startDate.getFullYear() - 1)
-
   try {
-    // Fetch from GitHub's GraphQL-like contribution endpoint via github-contributions-api
     const response = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`
+      `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`,
+      { signal: AbortSignal.timeout(12000) }
     )
 
     if (!response.ok) throw new Error('API failed')
@@ -266,8 +261,8 @@ export function GitHubContributions() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start gap-3 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            title="GitHub Activity"
-            subtitle="My open-source contributions over the past year — synced live from GitHub."
+            title="GitHub activity"
+            subtitle="My contributions over the last 52 weeks."
           />
           <div className="flex items-center gap-3">
             {lastSynced && (
@@ -371,7 +366,7 @@ export function GitHubContributions() {
               <p className="text-sm text-text-secondary">
                 Unable to load contributions.
               </p>
-              <FlowButton text="Retry" onClick={loadData} />
+              <button className="btn outline" onClick={loadData}>Retry</button>
             </div>
           ) : (
             <div

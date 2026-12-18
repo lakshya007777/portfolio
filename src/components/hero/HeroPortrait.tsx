@@ -1,18 +1,11 @@
 import { site } from '../../data/site'
+import { DecorativeShapes } from './DecorativeShapes'
 
 export function HeroPortrait() {
   return (
-    <div className="relative z-10 mx-auto flex w-full items-end justify-center lg:max-w-[520px]">
-      <img
-        src={site.portrait}
-        alt="Lakshya portrait"
-        width={480}
-        height={640}
-        className="w-[min(82vw,420px)] object-contain object-bottom lg:w-[min(38vw,480px)] drop-shadow-2xl"
-        style={{ maxHeight: '82vh', display: 'block' }}
-        loading="eager"
-        fetchPriority="high"
-      />
+    <div className="portrait">
+      <DecorativeShapes />
+      <img src="/portrait.webp" alt={site.displayName} width={1000} height={1420} fetchPriority="high" />
     </div>
   )
 }

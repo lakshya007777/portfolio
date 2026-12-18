@@ -1,21 +1,16 @@
+import { useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
 
-
-
-interface ThemeToggleProps {
-  isDark: boolean
-  toggleTheme: () => void
-}
-
-export function ThemeToggle({ isDark, toggleTheme }: ThemeToggleProps) {
+export function ThemeToggle() {
+  const [dark, setDark] = useState(document.documentElement.classList.contains('dark'))
+  function toggle() {
+    document.documentElement.classList.toggle('dark', !dark)
+    setDark(!dark)
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark') } catch { /* Storage disabled */ }
+  }
   return (
-    <label className="flex items-center" aria-label="Toggle dark mode">
-      <input
-        type="checkbox"
-        className="theme-checkbox"
-        checked={isDark}
-        onChange={toggleTheme}
-      />
-      <div className="theme-slider"></div>
-    </label>
+    <button className="circle" aria-label="Dark mode" aria-pressed={dark} onClick={toggle}>
+      {dark ? <Sun size={19} /> : <Moon size={19} />}
+    </button>
   )
 }

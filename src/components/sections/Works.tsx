@@ -1,226 +1,58 @@
-import { useState, useRef, useCallback, useEffect } from 'react'
-import { ExternalLink, X } from 'lucide-react'
-import { site } from '../../data/site'
-import type { Project } from '../../data/site'
+import { ArrowUpRight, Github, Plus } from 'lucide-react'
+import { projects, site, type Category, type Project } from '../../data/site'
 
-export function Works() {
-  const projects = site.projects
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [isTouching, setIsTouching] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-  const marqueeRef = useRef<HTMLDivElement>(null)
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const autoScrollRef = useRef<number | null>(null)
-  const scrollSpeedRef = useRef(0.5) // pixels per frame
+const filters = ['All', 'Web', 'Apps', 'Games', 'AI'] as const
 
-  // Detect touch device
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: none)')
-    setIsMobile(mq.matches)
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
-
-  // Auto-scroll for mobile swipeable view
-  useEffect(() => {
-    if (!isMobile || isTouching || selectedProject) return
-    const el = scrollRef.current
-    if (!el) return
-
-    const animate = () => {
-      el.scrollLeft += scrollSpeedRef.current
-      // Loop back to start when reaching the end
-      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 1) {
-        el.scrollLeft = 0
-      }
-      autoScrollRef.current = requestAnimationFrame(animate)
-    }
-
-    autoScrollRef.current = requestAnimationFrame(animate)
-    return () => {
-      if (autoScrollRef.current) cancelAnimationFrame(autoScrollRef.current)
-    }
-  }, [isMobile, isTouching, selectedProject])
-
-  // Close modal on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null)
-    }
-    if (selectedProject) {
-      document.addEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'hidden'
-    }
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = ''
-    }
-  }, [selectedProject])
-
-  const handleCardClick = useCallback((project: Project) => {
-    if (window.matchMedia('(hover: none)').matches) {
-      setSelectedProject(project)
-    }
-  }, [])
-
-  const handleTouchStart = useCallback(() => {
-    setIsTouching(true)
-  }, [])
-
-  const handleTouchEnd = useCallback(() => {
-    setIsTouching(false)
-  }, [])
-
-  const renderCard = (project: Project, keyPrefix: string, index: number) => (
-    <div
-      key={`${project.title}-${keyPrefix}`}
-      className={isMobile ? 'work-card work-card-mobile' : 'work-card'}
-      style={{ '--card-bg': project.bgColor } as React.CSSProperties}
-      onClick={() => handleCardClick(project)}
-    >
-      {/* Thumbnail (always visible) */}
-      <div className="work-card-thumb">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="work-card-thumb-img"
-          loading={keyPrefix === '1' && index < 3 ? 'eager' : 'lazy'}
-        />
-      </div>
-
-      {/* Mobile: show title overlay */}
-      {isMobile && (
-        <div className="work-card-mobile-label">
-          <span>{project.title}</span>
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="project">
+      <a className="preview" href={project.demo || site.github + '/' + project.repo}
+        aria-label={project.title + (project.demo ? ' live demo' : ' repository')} target="_blank" rel="noreferrer">
+        <img src={project.image} alt={project.title + ' interface'} loading="lazy" />
+      </a>
+      <div className="project-body">
+        <div className="tags">{project.stack.map(skill => <span key={skill}>{skill}</span>)}</div>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <details>
+          <summary>Case study <Plus size={17} /></summary>
+          <h4>The problem</h4>
+          <p>{project.challenge}</p>
+          <h4>How it works</h4>
+          <p>{project.solution}</p>
+        </details>
+        <div className="project-links">
+          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16} /></a>}
+          <a href={site.github + '/' + project.repo} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
         </div>
-      )}
+      </div>
+    </article>
+  )
+}
 
-      {/* Expanded content (revealed on hover — desktop only) */}
-      <div className="work-card-expanded">
-        <div className="work-card-info">
-          <h3 className="work-card-title">{project.title}</h3>
-          <div className="work-card-tags">
-            {project.tags.map((tag) => (
-              <span key={tag} className="work-card-tag">
-                {tag}
-              </span>
+type Props = {
+  category: Category | 'All'
+  choose: (value: Category | 'All') => void
+}
+
+export function Works({ category, choose }: Props) {
+  const visible = projects.filter(project => category === 'All' || project.category.includes(category))
+  return (
+    <section id="works" className="band">
+      <div className="wrap">
+        <div className="work-head">
+          <h2>Featured projects<span>.</span></h2>
+          <div className="filters" role="group" aria-label="Filter projects">
+            {filters.map(value => (
+              <button key={value} aria-pressed={category === value} onClick={() => choose(value)}>{value}</button>
             ))}
           </div>
-          <p className="work-card-desc">{project.description}</p>
-          <a
-            href={project.href}
-            className="work-card-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View project <ExternalLink size={13} />
-          </a>
         </div>
-        <div className="work-card-preview">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="work-card-preview-img"
-            loading="lazy"
-          />
+        <p className="sr-only" aria-live="polite">{visible.length} {visible.length === 1 ? 'project' : 'projects'} in {category}</p>
+        <div className={'projects' + (visible.length === 5 ? ' featured' : '')}>
+          {visible.map(project => <ProjectCard project={project} key={project.repo} />)}
         </div>
       </div>
-    </div>
-  )
-
-  return (
-    <section id="works" className="works-section">
-      <div className="works-container">
-        {/* Section Header */}
-        <div className="works-header">
-          <h2 className="works-title">My Work</h2>
-          <p className="works-subtitle">
-            A glimpse of recent projects across design and development.
-          </p>
-        </div>
-
-        {/* Mobile: Swipeable horizontal scroll */}
-        {isMobile && (
-          <div
-            ref={scrollRef}
-            className="works-scroll"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={handleTouchEnd}
-          >
-            {projects.map((project, i) => renderCard(project, '1', i))}
-            {/* Duplicate for seamless loop */}
-            {projects.map((project, i) => renderCard(project, '2', i))}
-          </div>
-        )}
-
-        {/* Desktop: CSS Marquee */}
-        {!isMobile && (
-          <div
-            ref={marqueeRef}
-            className="works-marquee"
-          >
-            <div className="works-marquee-group">
-              {projects.map((project, i) => renderCard(project, '1', i))}
-            </div>
-            <div className="works-marquee-group" aria-hidden="true">
-              {projects.map((project, i) => renderCard(project, '2', i))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Mobile Project Modal */}
-      {selectedProject && (
-        <div
-          className="project-modal-overlay"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="project-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close button */}
-            <button
-              className="project-modal-close"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close project details"
-            >
-              <X size={20} />
-            </button>
-
-            {/* Project image */}
-            <div className="project-modal-image">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-              />
-            </div>
-
-            {/* Project info */}
-            <div className="project-modal-content">
-              <h3 className="project-modal-title">{selectedProject.title}</h3>
-              <div className="project-modal-tags">
-                {selectedProject.tags.map((tag) => (
-                  <span key={tag} className="work-card-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <p className="project-modal-desc">{selectedProject.description}</p>
-              <a
-                href={selectedProject.href}
-                className="project-modal-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View project <ExternalLink size={15} />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }

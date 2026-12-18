@@ -1,183 +1,94 @@
-export type SocialType = 'email' | 'linkedin' | 'github' | 'behance'
-
-export type SocialLink = {
-  label: string
-  href: string
-  type: SocialType
-}
-
+export type Category = 'Web' | 'Apps' | 'Games' | 'AI'
 export type Project = {
   title: string
-  description: string
-  tags: readonly string[]
+  category: Category[]
   image: string
-  href: string
-  bgColor: string
-  problem?: string
-  features?: readonly string[]
-  githubUrl?: string
-  liveUrl?: string
+  repo: string
+  demo?: string
+  description: string
+  stack: string[]
+  challenge: string
+  solution: string
 }
 
 export const site = {
-  logo: 'laksh.',
-  name: 'LAKSHYA KUMAR SINGH',
   displayName: 'Lakshya Kumar Singh',
-  shortName: 'Lakshya Singh',
-  greeting: "Hello, I'm",
-  tagline: 'DEVELOPER • CREATOR • INNOVATOR',
-  bio: 'Building products, solving problems, and learning every day. Exploring the future of web development, game design, and technology.',
   email: '',
+  linkedin: 'https://www.linkedin.com/in/lakshya-singh-3509a4381/',
   resumeUrl: '',
-  github: {
-    username: 'lakshya007777',
-    href: 'https://github.com/lakshya007777',
-  },
-  portrait: '/portrait.png',
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/lakshya007777', type: 'github' },
-  ] as SocialLink[],
+  github: 'https://github.com/lakshya007777',
   nav: [
-    { label: 'Home', href: '#home' },
-    { label: 'Works', href: '#works' },
-    { label: 'Services', href: '#services' },
-    { label: 'About', href: '#about' },
-    { label: 'Achievements', href: '#achievements' },
-    { label: 'GitHub', href: '#github' },
+    ['home', 'Home'], ['works', 'Work'], ['about', 'About'],
+    ['achievements', 'Experience'], ['github', 'GitHub'],
   ],
-  serviceCards: [
-    {
-      title: '2D Game Developer',
-      icon: 'gamepad',
-      gradient: 'from-violet-500 to-fuchsia-500',
-      accent: '#8b5cf6',
-    },
-    {
-      title: 'App Developer',
-      icon: 'smartphone',
-      gradient: 'from-cyan-400 to-blue-500',
-      accent: '#06b6d4',
-    },
-    {
-      title: 'Web Developer',
-      icon: 'globe',
-      gradient: 'from-emerald-400 to-teal-500',
-      accent: '#10b981',
-    },
+  skills: [
+    ['Frontend', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
+    ['Design', 'Figma', 'UI/UX', 'Prototyping', 'Design systems', '3D design'],
+    ['Programming', 'C', 'C++', 'Python'],
   ],
-  services: [
-    {
-      title: '2D Game Development',
-      description:
-        'Immersive 2D game experiences with custom mechanics, pixel-perfect graphics, and smooth animations — from concept to launch.',
-    },
-    {
-      title: 'App Development',
-      description:
-        'Native and cross-platform mobile apps with React Native, Flutter, and Swift — polished and performant.',
-    },
-    {
-      title: 'Web Development',
-      description:
-        'Fast, accessible web apps with React, TypeScript, and modern tooling — from MVP to production.',
-    },
+  milestones: [
+    ['Oct 2025', 'Sharing my work on GitHub', 'I joined GitHub and published an early portfolio project. It gave me a place to share my experiments with web design.', 'samarth-portfolio-of-mine'],
+    ['Apr 2026', 'Fairness Audit', 'I published a Python project for examining differences in how machine learning models treat groups of people.', 'FairnessAudit'],
+    ['May 2026', 'Two takes on frontend design', 'I worked on a streaming landing page and a stopwatch with live weather. Each gave me a different challenge in responsive layout and typography.', 'StopWatch'],
+    ['Jun 2026', 'Bumble bEEs', 'I turned my aim practice into a browser game with timed rounds, a survival mode and accuracy tracking.', 'Bumble-bees-game'],
+    ['Jun 2026', 'Deadline Guardian AI', 'I brought task priorities, time estimates and subtasks into a single React dashboard.', 'Deadline-guardian'],
+    ['Jul 2026', 'My developer portfolio', 'I built this site in React and TypeScript. The project filters, saved theme and live GitHub calendar bring my work together in one place.', 'portfolio'],
   ],
-  projects: [
-    {
-      title: 'Netflix Clone',
-      description: 'A complete clone of the Netflix web interface featuring movie browsing, trailers, and a responsive design.',
-      tags: ['Web', 'React', 'Clone'],
-      image: '/Netflix clone.png',
-      href: '#',
-      bgColor: '#e8eaed',
-    },
-    {
-      title: 'BumblebEEs',
-      description: 'An interactive application named BumblebEEs with engaging user experience and design.',
-      tags: ['App', 'UI/UX'],
-      image: '/BumblebEEs.png',
-      href: '#',
-      bgColor: '#fef3c7',
-    },
-    {
-      title: 'Deadline Guardian AI',
-      description: 'An AI-powered application to help manage deadlines and track tasks efficiently.',
-      tags: ['AI', 'Productivity'],
-      image: '/Deadline guardian Ai.png',
-      href: '#',
-      bgColor: '#d1fae5',
-    },
-    {
-      title: 'Fairness Audit',
-      description: 'A comprehensive tool designed to audit systems and algorithms for fairness and bias.',
-      tags: ['Audit', 'Tool'],
-      image: '/FairnessAudit.png',
-      href: '#',
-      bgColor: '#dbeafe',
-    },
-    {
-      title: 'Weather-Enhanced Stopwatch',
-      description: 'A visually appealing, nature-inspired stopwatch application that incorporates real-time weather information.',
-      tags: ['Web', 'Design'],
-      image: '/stopwatch.png',
-      href: '#',
-      bgColor: '#fce7f3',
-    },
-  ] satisfies readonly Project[],
-  about: {
-    title: 'About',
-    subtitle: 'Designer & developer crafting thoughtful digital experiences.',
-    longBio:
-      'I blend visual design with front-end development to ship products that look great and work flawlessly. From early sketches to production-ready React apps, I enjoy collaborating with teams and turning ideas into interfaces people love.',
-    skills: [
-      'Figma',
-      'UI/UX',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      '3D Design',
-      'Prototyping',
-      'Design Systems',
-    ],
-    skillGroups: [
-      {
-        title: 'Frontend',
-        icon: 'layout',
-        technologies: ['React', 'TypeScript', 'Tailwind CSS'],
-      },
-      {
-        title: 'Languages',
-        icon: 'code',
-        technologies: ['C/C++', 'TypeScript'],
-      },
-      {
-        title: 'Tools and Design',
-        icon: 'palette',
-        technologies: ['Figma', 'UI/UX', 'Prototyping', 'Design Systems', '3D Design'],
-      },
-      {
-        title: 'Currently Learning',
-        icon: 'sparkles',
-        technologies: ['Advanced technologies'],
-      },
-    ],
-    journey: [
-      'Started Programming',
-      'Learned C/C++',
-      'Started Web Development',
-      'Hackathon Winner',
-      'Building Full Stack Applications',
-      'Currently Learning Advanced Technologies',
-    ],
-    achievements: [
-      { value: '25+', label: 'Hackathons participated' },
-      { value: '30+', label: 'Projects completed' },
-      { value: '3+', label: 'Years of experience' },
-    ],
-    stats: [
-      { value: '3+', label: 'Years experience' },
-      { value: '30+', label: 'Projects Completed' },
-      { value: '25+', label: 'Hackathons Participated' },
-    ],
+  achievements: [['25+', 'Hackathons'], ['30+', 'Projects completed'], ['3+', 'Years of experience']],
+}
+
+export const projects: Project[] = [
+  {
+    title: 'Deadline Guardian AI',
+    category: ['Apps', 'AI', 'Web'],
+    image: '/deadline.webp',
+    repo: 'Deadline-guardian',
+    demo: 'https://deadline-guardian-iota.vercel.app',
+    description: 'A task planner that helps you decide what to work on next.',
+    stack: ['React', 'JavaScript', 'CSS'],
+    challenge: 'A deadline tells you when work is due. It leaves you to figure out how to fit a long assignment around smaller tasks.',
+    solution: 'The dashboard puts time remaining, priority and effort estimates together. You can split an assignment into subtasks and track progress as you go.',
   },
-} as const
+  {
+    title: 'Fairness Audit',
+    category: ['AI'],
+    image: '/fairness.webp',
+    repo: 'FairnessAudit',
+    description: 'A toolkit for finding bias in machine learning predictions.',
+    stack: ['Python', 'Machine learning', 'Data visualization'],
+    challenge: 'An accurate model can still make more mistakes for one group than another. A single score can hide that difference.',
+    solution: 'The audit compares fairness metrics across groups and visualizes disparities. Teams can export the results for closer review.',
+  },
+  {
+    title: 'Bumble bEEs',
+    category: ['Games', 'Web'],
+    image: '/bees.webp',
+    repo: 'Bumble-bees-game',
+    demo: 'https://bumble-bees-game.vercel.app',
+    description: 'A 2D browser game that puts your aim and reaction time to the test.',
+    stack: ['JavaScript', 'HTML', 'CSS'],
+    challenge: 'I wanted a quick way to practice my aim and see whether I was actually getting more accurate.',
+    solution: 'Choose a 60-second round or try to survive with three lives. Three difficulty levels change the challenge, and the results show hits, shots and accuracy.',
+  },
+  {
+    title: 'Weather Stopwatch',
+    category: ['Apps', 'Web'],
+    image: '/stopwatch.webp',
+    repo: 'StopWatch',
+    demo: 'https://stop-watch-sage-xi.vercel.app',
+    description: 'A stopwatch for outdoor runs with local weather at a glance.',
+    stack: ['JavaScript', 'CSS', 'Weather API'],
+    challenge: 'Before a run, I wanted to check the weather and start a timer without switching between apps.',
+    solution: 'I kept the timer and its three controls in the center and moved the weather into a small corner widget. Fixed-width digits keep the display steady as it counts.',
+  },
+  {
+    title: 'Netflix Clone',
+    category: ['Web'],
+    image: '/netflix.webp',
+    repo: 'Netflix-Clone',
+    description: 'A responsive recreation of the Netflix landing page.',
+    stack: ['HTML', 'CSS', 'Responsive design'],
+    challenge: 'A busy image behind a headline can make the text hard to read, especially on small screens.',
+    solution: 'I used a dark overlay, centered type and a high-contrast signup button to keep the main action visible over the artwork.',
+  },
+]
