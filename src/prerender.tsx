@@ -1,74 +1,122 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App'
-import { ProjectPage } from './ProjectPage'
-import { projects, site, type Project } from './data/site'
+import { DetailPage } from './ProjectPage'
+import { absolute, home, pages, profileKeywords, updated, type Page } from './data/pages'
+import { bio, campus, education, profiles, profileSummary, profileUrls, projectPath, projects, repository, site, type Project } from './data/site'
 
-const absolute = (path: string) => new URL(path, site.url).href
-const projectPath = (project: Project) => '/projects/' + project.slug + '/'
+export { site, projects, education, campus }
+const ref = (path: string) => ({ '@id': absolute(path) })
+const author = ref('#person')
 const person = {
-  '@type': 'Person',
-  '@id': absolute('#person'),
-  name: site.displayName,
-  url: site.url,
+  '@type': 'Person', ...author,
+  name: site.displayName, alternateName: [site.alternateName, site.handle],
+  disambiguatingDescription: profileSummary,
+  description: bio, url: site.url, jobTitle: site.role,
   image: absolute('/portrait.webp'),
-  jobTitle: 'Web Developer and UI Designer',
-  knowsAbout: site.skills.flatMap(group => group.slice(1)).concat('2D game development'),
-  sameAs: [site.github, site.linkedin],
+  homeLocation: {
+    '@type': 'Place', name: site.hometown,
+    address: { '@type': 'PostalAddress', addressLocality: site.home.city, addressRegion: site.home.state, addressCountry: 'IN' },
+  },
+  affiliation: {
+    '@type': 'CollegeOrUniversity', name: site.education.college,
+    address: { '@type': 'PostalAddress', streetAddress: site.education.area, addressLocality: site.education.city, addressRegion: 'West Bengal', addressCountry: 'IN' },
+  },
+  knowsAbout: [...site.skills.flatMap(group => group.slice(1)), site.education.program, '2D game development'],
+  sameAs: profileUrls,
 }
 const website = {
-  '@type': 'WebSite',
-  '@id': absolute('#website'),
-  name: site.displayName,
-  url: site.url,
-  author: { '@id': person['@id'] },
+  '@type': 'WebSite', ...ref('#website'), name: site.displayName + ' Portfolio',
+  alternateName: 'lakshyasingh.dev', url: site.url, author, publisher: author, inLanguage: 'en',
 }
-const bio = 'Lakshya Kumar Singh builds React and TypeScript web apps, UI designs and 2D games. Explore project case studies, live demos and source code.'
 
-function source(project: Project) {
+function software(p: Project) {
+  const path = projectPath(p)
+  const code = {
+    '@type': 'SoftwareSourceCode', ...ref(path + '#code'),
+    name: p.title, description: p.description, url: absolute(path),
+    image: absolute(p.image), codeRepository: repository(p), author, keywords: p.stack,
+    ...(p.demo && { targetProduct: ref(path + '#app') }),
+  }
+  if (!p.demo) return [code]
+  return [code, {
+    '@type': 'SoftwareApplication', ...ref(path + '#app'), name: p.title,
+    url: p.demo, screenshot: absolute(p.image), description: p.description,
+    applicationCategory: p.category.includes('Games') ? 'GameApplication' : 'UtilitiesApplication',
+    operatingSystem: 'Web browser', author,
+  }]
+}
+
+function graphFor(page: Page, keywords: string[], image: string) {
+  const { path, title, label, project, description } = page
+  const blog = path === '/blog/'
+  const profile = path === '/' || path === '/about/'
+  const article = !!project || blog
+  const type = path === '/' ? 'ProfilePage' : path === '/about/' ? ['AboutPage', 'ProfilePage']
+    : path === '/contact/' ? 'ContactPage' : path === '/projects/' ? 'CollectionPage' : 'WebPage'
+  const links = [['Home', '/'], ...(project ? [['Projects', '/projects/']] : []), [label, path]]
+  const breadcrumb = {
+    '@type': 'BreadcrumbList', ...ref(path + '#breadcrumbs'),
+    itemListElement: links.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(href) })),
+  }
+  const webPage = {
+    '@type': type, ...ref(path + '#page'), url: absolute(path), name: title,
+    description, keywords, inLanguage: 'en', author, isPartOf: ref('#website'),
+    ...(path !== '/' && { breadcrumb: ref(path + '#breadcrumbs') }),
+    ...(profile || path === '/resume/' ? { mainEntity: author } : { about: author }),
+    ...(article && { mainEntity: ref(path + '#article'), dateModified: updated }),
+    ...(path === '/resume/' && { hasPart: ref('#resume') }),
+    ...((path === '/' || path === '/projects/') && { hasPart: projects.map(p => ref(projectPath(p) + '#code')) }),
+  }
+  const content = {
+    '@type': blog ? 'BlogPosting' : 'Article', ...ref(path + '#article'),
+    mainEntityOfPage: ref(path + '#page'), headline: page.heading, author, publisher: author,
+    description, image, dateModified: updated, inLanguage: 'en',
+    ...(blog && { dateCreated: updated, about: ref('/projects/weather-stopwatch/#code') }),
+    ...(project && { about: ref(path + '#code'), citation: repository(project) }),
+  }
+  const resume = {
+    '@type': 'CreativeWork', ...ref('#resume'), name: site.displayName + ' résumé',
+    author, about: author, url: absolute(site.resumeUrl), encodingFormat: 'application/pdf',
+  }
+  const related = project ? [project] : blog ? projects.filter(p => p.slug === 'weather-stopwatch')
+    : path === '/' || path === '/projects/' ? projects : []
   return {
-    '@type': 'SoftwareSourceCode',
-    '@id': absolute(projectPath(project) + '#code'),
-    name: project.title,
-    description: project.description,
-    url: absolute(projectPath(project)),
-    image: absolute(project.image),
-    codeRepository: site.github + '/' + project.repo,
-    author: { '@id': person['@id'] },
-    keywords: project.stack.join(', '),
+    '@context': 'https://schema.org',
+    '@graph': [
+      website, person, webPage, ...(path === '/' ? [] : [breadcrumb]),
+      ...(article ? [content] : []), ...(path === '/resume/' ? [resume] : []),
+      ...related.flatMap(software),
+    ],
   }
 }
 
-function renderPage(project?: Project) {
-  const path = project ? projectPath(project) : '/'
+function renderPage(page: Page) {
+  const { path, project, title, description } = page
   const url = absolute(path)
-  const title = project ? project.title + ' | ' + site.displayName : site.displayName + ' | Web Developer & UI Designer'
-  const description = project ? project.description + ' A project by ' + site.displayName + '.' : bio
-  const image = absolute(project?.image ?? '/about-photo.png')
-  const imageAlt = project ? project.title + ' interface' : site.displayName + ' in the mountains'
-  const page = {
-    '@type': project ? 'WebPage' : 'ProfilePage',
-    '@id': url + '#page',
-    name: title, url, description, inLanguage: 'en',
-    isPartOf: { '@id': website['@id'] },
-    mainEntity: { '@id': project ? url + '#code' : person['@id'] },
-    ...(!project && { hasPart: projects.map(item => ({ '@id': source(item)['@id'] })) }),
-  }
-  const graph = {
-    '@context': 'https://schema.org',
-    '@graph': [website, person, page, ...(project ? [source(project)] : projects.map(source))],
-  }
+  const article = !!project || path === '/blog/'
+  const keywords = project ? [project.title, ...project.stack, site.displayName]
+    : path === '/' || path === '/about/' ? profileKeywords : [page.label, site.displayName, site.role]
+  const image = absolute(project ? '/social/' + project.slug + '.jpg' : '/about-photo.jpg')
+  const imageAlt = project?.alt ?? site.displayName + ' in the mountains'
+  const graph = graphFor(page, keywords, image)
   const head = renderToStaticMarkup(<>
     <title>{title}</title>
     <link rel="canonical" href={url} />
+    {(path === '/' || path === '/about/') && profileUrls.map(href => <link key={href} rel="me" href={href} />)}
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
     <meta name="author" content={site.displayName} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta property="og:type" content={project ? 'article' : 'profile'} />
-    <meta property="og:site_name" content={site.displayName} />
+    <meta property="og:type" content={article ? 'article' : path === '/' || path === '/about/' ? 'profile' : 'website'} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={website.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={project ? '1200' : '1600'} />
+    <meta property="og:image:height" content={project ? '630' : '934'} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -77,18 +125,38 @@ function renderPage(project?: Project) {
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replaceAll('<', '\\u003c') }} />
   </>)
-  const body = renderToString(project ? <ProjectPage project={project} /> : <App />)
-  return { path, url, head, body, title }
+  const body = path === '/' ? renderToString(<App />) : renderToStaticMarkup(<DetailPage page={page} />)
+  return { path, url, head, body }
 }
 
-export const pages = [renderPage(), ...projects.map(renderPage)]
+export const rendered = [home, ...pages].map(renderPage)
+
+const link = (name: string, href: string) => '[' + name + '](' + absolute(href) + ')'
 export const overview = [
-  '# ' + site.displayName, '', '> ' + bio, '',
+  '# ' + site.displayName, '', '> ' + profileSummary, '',
   '## Profile', '',
-  '- [Portfolio](' + site.url + ')',
-  '- [GitHub](' + site.github + ')',
-  '- [LinkedIn](' + site.linkedin + ')', '',
+  '- ' + site.role + ' · ' + education + ' at ' + campus,
+  '- ' + link('Official portfolio', site.url),
+  ...profiles.map(([name, url]) => '- ' + link(name, url)),
+  '- Contact ' + site.displayName + ' via LinkedIn for freelance work.',
+  '- ' + link('Download résumé', site.resumeUrl), '',
+  '## Skills', '', ...site.skills.map(([title, ...items]) => '- ' + title + ' — ' + items.join(', ')), '',
+  '## Portfolio pages', '', ...site.pages.map(([name, url]) => '- ' + link(name, url)), '',
   '## Project case studies', '',
-  ...projects.map(p => '- [' + p.title + '](' + absolute(projectPath(p)) + '): ' + p.description),
-  '',
+  ...projects.map(p => '- ' + link(p.title, projectPath(p)) + ' — ' + p.description + ' ' + link('Source', repository(p)) + (p.demo ? ' · ' + link('Demo', p.demo) : '')),
+  '', '## Further reading', '', '- ' + link('Expanded portfolio in Markdown', '/llms-full.txt'), '',
+].join('\n')
+export const full = [
+  overview,
+  ...pages.map(page => [
+    '## ' + link(page.heading, page.path), '', page.lead, '',
+    ...(page.project ? ['By ' + site.displayName + ' · ' + page.project.stack.join(', '),
+      'Repository created ' + page.project.created + ' · Case study updated ' + updated, ''] : []),
+    ...(page.path === '/blog/' ? ['By ' + site.displayName + ' · Written ' + updated, ''] : []),
+    ...page.sections.flatMap(s => [
+      '### ' + s.title, '', s.text, '',
+      ...(s.code ? ['```js', s.code, '```', ''] : []),
+      ...(s.links ? [s.links.map(([name, url]) => link(name, url)).join(' · '), ''] : []),
+    ]),
+  ].join('\n')),
 ].join('\n')

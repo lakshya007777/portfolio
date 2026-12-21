@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="mast">
       <div className="wrap mast-inner">
-        <a className="logo" href="#home" aria-label="Lakshya, home">laksh<span>.</span></a>
+        <a className="logo" href="#home" aria-label="laksh. Home">laksh<span>.</span></a>
         <div className="header-actions">
           <ThemeToggle />
           <a className="btn dark-btn" href="#contact">Let’s talk <ArrowUpRight size={17} /></a>

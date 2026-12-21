@@ -1,0 +1,152 @@
+[
+  {
+    "version": "before",
+    "path": "/",
+    "fetchTime": "2026-12-21T20:05:26.625Z",
+    "lighthouseVersion": "13.9.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 80,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 764.8293000000001,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 3089.8293000000003,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.06775754486547796,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 485.58535000000006,
+        "unit": "millisecond"
+      },
+      "total-byte-weight": {
+        "value": 681516,
+        "unit": "byte"
+      },
+      "speed-index": {
+        "value": 1471.0210174383285,
+        "unit": "millisecond"
+      }
+    },
+    "warnings": []
+  },
+  {
+    "version": "after",
+    "path": "/",
+    "fetchTime": "2026-12-21T20:36:08.756Z",
+    "lighthouseVersion": "13.9.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 991.8097,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 1670.8097000000002,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 10.5,
+        "unit": "millisecond"
+      },
+      "total-byte-weight": {
+        "value": 484802,
+        "unit": "byte"
+      },
+      "speed-index": {
+        "value": 991.8097,
+        "unit": "millisecond"
+      }
+    },
+    "warnings": []
+  },
+  {
+    "version": "after",
+    "path": "/projects/fairness-audit/",
+    "fetchTime": "2026-12-21T20:36:23.669Z",
+    "lighthouseVersion": "13.9.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 972.8514,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 1098.3514,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 0,
+        "unit": "millisecond"
+      },
+      "total-byte-weight": {
+        "value": 53580,
+        "unit": "byte"
+      },
+      "speed-index": {
+        "value": 972.8514,
+        "unit": "millisecond"
+      }
+    },
+    "warnings": []
+  }
+]

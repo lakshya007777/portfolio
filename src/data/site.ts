@@ -4,6 +4,13 @@ export type Project = {
   title: string
   category: Category[]
   image: string
+  alt: string
+  height: number
+  created: string
+  architecture: string
+  privacy: string
+  next: string
+  source: string
   repo: string
   demo?: string
   description: string
@@ -14,13 +21,36 @@ export type Project = {
   implementation: string
 }
 
+const hometown = { city: 'Madhubani', state: 'Bihar' }
+const handle = 'lakshya007777'
 export const site = {
   url: 'https://www.lakshyasingh.dev/',
   displayName: 'Lakshya Kumar Singh',
+  alternateName: 'Lakshya Singh',
+  role: 'Web Developer and UI Designer',
+  hometown: hometown.city + ', ' + hometown.state,
+  home: hometown,
+  education: {
+    year: 'second',
+    degree: 'B.Tech',
+    program: 'Computer Science and Business Systems',
+    abbreviation: 'CSBS',
+    college: 'Techno Main Salt Lake',
+    area: 'Salt Lake Sector V',
+    city: 'Kolkata',
+  },
   email: '',
-  linkedin: 'https://www.linkedin.com/in/lakshya-singh-3509a4381/',
-  resumeUrl: '',
-  github: 'https://github.com/lakshya007777',
+  linkedin: 'https://www.linkedin.com/in/lakshya-singh-3509a4381',
+  participationPost: 'https://www.linkedin.com/posts/lakshya-singh-3509a4381_hackathon-ai-codingninjas-activity-7490999915301580800-CUFv',
+  resumeUrl: '/lakshya-kumar-singh-resume.pdf',
+  handle,
+  github: 'https://github.com/' + handle,
+  instagram: 'https://www.instagram.com/' + handle + '/',
+  pages: [
+    ['About', '/about/'], ['Projects', '/projects/'], ['Skills', '/skills/'],
+    ['Experience', '/experience/'], ['Achievements', '/achievements/'], ['Blog', '/blog/'],
+    ['Résumé', '/resume/'], ['Contact', '/contact/'],
+  ],
   nav: [
     ['home', 'Home'], ['works', 'Work'], ['about', 'About'],
     ['achievements', 'Experience'], ['github', 'GitHub'],
@@ -31,15 +61,31 @@ export const site = {
     ['Programming', 'C', 'C++', 'Python'],
   ],
   milestones: [
-    ['Oct 2025', 'Sharing my work on GitHub', 'I joined GitHub and published an early portfolio project. It gave me a place to share my experiments with web design.', 'samarth-portfolio-of-mine'],
+    ['Oct 2025', 'Sharing my work on GitHub', 'I published an early portfolio project on GitHub. It gave me a place to share my experiments with web design.', 'samarth-portfolio-of-mine'],
     ['Apr 2026', 'Fairness Audit', 'I published a Python project for examining differences in how machine learning models treat groups of people.', 'FairnessAudit'],
     ['May 2026', 'Two takes on frontend design', 'I worked on a streaming landing page and a stopwatch with live weather. Each gave me a different challenge in responsive layout and typography.', 'StopWatch'],
     ['Jun 2026', 'Bumble bEEs', 'I turned my aim practice into a browser game with timed rounds, a survival mode and accuracy tracking.', 'Bumble-bees-game'],
     ['Jun 2026', 'Deadline Guardian AI', 'I brought task priorities, time estimates and subtasks into a single React dashboard.', 'Deadline-guardian'],
     ['Jul 2026', 'My developer portfolio', 'I built this site in React and TypeScript. The project filters, saved theme and live GitHub calendar bring my work together in one place.', 'portfolio'],
+    ['Dec 2026', 'Making the portfolio readable without JavaScript', 'I added a build step that turns the homepage and five case studies into HTML. Each case study has its own URL and preview.', 'portfolio/commit/7accd41'],
   ],
-  achievements: [['25+', 'Hackathons'], ['30+', 'Projects completed'], ['3+', 'Years of experience']],
 }
+
+const { year, degree, program, abbreviation, college, area, city } = site.education
+export const course = `${degree} ${abbreviation}`
+export const education = `${degree} in ${program} (${abbreviation}), ${year} year`
+export const campus = `${college}, ${area}, ${city}`
+export const educationIntro = `I’m in my ${year} year of a ${degree} in ${program} (${abbreviation}) at ${college}. My campus is in ${area}, ${city}.`
+export const bio = `${site.displayName} is a web developer from ${site.hometown}. He’s a ${year}-year ${course} student at ${college} in ${area}, ${city}.`
+export const professionalProfiles = [
+  ['GitHub · @' + site.handle, site.github],
+  ['LinkedIn · ' + site.alternateName, site.linkedin],
+]
+export const profiles = [...professionalProfiles, ['Instagram · @' + site.handle, site.instagram]]
+export const profileUrls = profiles.map(([, url]) => url)
+export const profileSummary = `${site.displayName} is a web developer and UI designer from ${site.hometown}. He built Fairness Audit and Deadline Guardian AI and uses @${site.handle} on GitHub and Instagram.`
+export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
+export const repository = (project: Project) => site.github + '/' + project.repo
 
 export const projects: Project[] = [
   {
@@ -47,6 +93,13 @@ export const projects: Project[] = [
     title: 'Deadline Guardian AI',
     category: ['Apps', 'AI', 'Web'],
     image: '/deadline.webp',
+    alt: 'Deadline Guardian AI welcome screen with a sample project proposal deadline',
+    height: 685,
+    created: '2026-06-29',
+    source: 'index.html',
+    architecture: 'A React reducer handles changes to tasks and subtasks. The board and the dashboard read the same task list. The board groups tasks by status, while the dashboard derives a shorter list of upcoming work.',
+    privacy: 'Use sample tasks in the demo. The prototype can store an API key in browser storage and send task details to an external AI service. Avoid entering credentials or private coursework.',
+    next: 'Move AI requests behind a server endpoint and keep credentials out of the browser. Then test how the list handles tasks due at the same time.',
     repo: 'Deadline-guardian',
     demo: 'https://deadline-guardian-iota.vercel.app',
     description: 'A React task planner that puts deadlines, priorities and effort estimates in one dashboard.',
@@ -61,9 +114,16 @@ export const projects: Project[] = [
     title: 'Fairness Audit',
     category: ['AI'],
     image: '/fairness.webp',
+    alt: 'Fairness Audit landing page with a preview of the analysis dashboard',
+    height: 670,
+    created: '2026-04-28',
+    source: 'backend/app/api/routes.py',
+    architecture: 'A Next.js interface calls a Python API built with FastAPI. Separate routes load data, run the analysis, explain predictions and generate reports. This lets someone inspect a disparity before deciding whether to look at individual features or export the findings.',
+    privacy: 'Start with a sample dataset. An uploaded table can contain identifiers or sensitive group labels. Remove unnecessary columns, check permission to use the data and review the report before sharing it.',
+    next: 'Show the number of records behind each comparison and flag small groups alongside their results. A large difference based on a handful of rows deserves a closer look.',
     repo: 'FairnessAudit',
     description: 'A Python toolkit for comparing model predictions across demographic groups and investigating potential bias.',
-    stack: ['Python', 'FastAPI', 'Machine learning'],
+    stack: ['Python', 'FastAPI', 'Next.js', 'Machine learning'],
     challenge: 'An accurate model can still make more mistakes for one group than another. A single score can hide that difference.',
     solution: 'The audit compares fairness metrics across groups and visualizes disparities. Teams can export the results for closer review.',
     insight: 'What can an overall accuracy score hide?',
@@ -74,6 +134,13 @@ export const projects: Project[] = [
     title: 'Bumble bEEs',
     category: ['Games', 'Web'],
     image: '/bees.webp',
+    alt: 'Bumble bEEs end-of-round results with score, hits and accuracy',
+    height: 806,
+    created: '2026-06-03',
+    source: 'script.js',
+    architecture: 'A JavaScript animation loop updates positions and redraws two canvases. A click reads a color from the hidden canvas to identify the target. The round summary divides hits by attempts to calculate accuracy.',
+    privacy: 'The game keeps the player name and score history in local storage. Use a nickname on a shared device. Local scores can be edited, so they are only useful for personal practice.',
+    next: 'Test hit detection across different pixel densities and add a keyboard-controlled practice mode.',
     repo: 'Bumble-bees-game',
     demo: 'https://bumble-bees-game.vercel.app',
     description: 'A JavaScript browser game for practicing aim with timed rounds, survival mode and accuracy tracking.',
@@ -88,6 +155,13 @@ export const projects: Project[] = [
     title: 'Weather Stopwatch',
     category: ['Apps', 'Web'],
     image: '/stopwatch.webp',
+    alt: 'Weather Stopwatch with elapsed time, timer controls and local conditions',
+    height: 684,
+    created: '2026-05-25',
+    source: 'script.js',
+    architecture: 'Start, stop and reset share a start time and an elapsed duration. A separate weather function asks the browser for coordinates and requests current conditions from Open-Meteo. The stopwatch can run while the weather request is pending.',
+    privacy: 'Location access is optional. When allowed, the app sends coordinates to Open-Meteo. If access is denied or unavailable, the weather panel uses London as its fallback location.',
+    next: 'Label the fallback city directly in the weather panel and let runners choose a city without sharing coordinates.',
     repo: 'StopWatch',
     demo: 'https://stop-watch-sage-xi.vercel.app',
     description: 'A browser stopwatch for outdoor runs that shows current local weather using Open-Meteo.',
@@ -102,6 +176,13 @@ export const projects: Project[] = [
     title: 'Netflix Clone',
     category: ['Web'],
     image: '/netflix.webp',
+    alt: 'Netflix India landing page study with a dark backdrop and large headline',
+    height: 558,
+    created: '2026-05-25',
+    source: 'style.css',
+    architecture: 'The HTML separates the navigation, hero copy and signup controls. The CSS places a translucent layer over the backdrop so that changing its opacity leaves the text and controls legible.',
+    privacy: 'The sign-in and email controls are part of a visual exercise. They are not a Netflix account service. Do not enter personal details.',
+    next: 'Check contrast against a wider range of backgrounds and test how longer translated headings wrap on narrow screens.',
     repo: 'Netflix-Clone',
     description: 'An independent HTML and CSS study of typography, contrast and layout on the Netflix India landing page.',
     stack: ['HTML', 'CSS', 'UI design'],
@@ -110,4 +191,10 @@ export const projects: Project[] = [
     insight: 'How do you dim just the artwork?',
     implementation: 'Applying opacity to the entire hero would also fade its text. I positioned a translucent black layer over the background image and placed the navigation and copy above it. This keeps the white lettering and red controls clear. The project is a frontend exercise and has no affiliation with Netflix.',
   },
+]
+
+export const achievements = [
+  [projects.length, 'Case studies'],
+  [projects.filter(p => p.demo).length, 'Live demos'],
+  [projects.filter(p => p.category.includes('AI')).length, 'AI projects'],
 ]

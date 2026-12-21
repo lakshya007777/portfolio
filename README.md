@@ -1,39 +1,25 @@
-# Lakshya Portfolio
+# Lakshya Kumar Singh’s portfolio
 
-Single-page portfolio built with Vite, React, TypeScript, and Tailwind CSS — inspired by a modern designer/developer hero layout.
+[lakshyasingh.dev](https://www.lakshyasingh.dev/) is my official portfolio. I’m Lakshya Kumar Singh, a web developer and UI designer from Madhubani, Bihar, studying Computer Science and Business Systems at Techno Main Salt Lake in Kolkata. My projects include [Fairness Audit](https://github.com/lakshya007777/FairnessAudit) and [Deadline Guardian AI](https://github.com/lakshya007777/Deadline-guardian).
 
-## Run locally
+You’ll find me as [@lakshya007777 on GitHub](https://github.com/lakshya007777), [@lakshya007777 on Instagram](https://www.instagram.com/lakshya007777/) and [Lakshya Singh on LinkedIn](https://www.linkedin.com/in/lakshya-singh-3509a4381).
 
-```bash
-npm install
-npm run dev
-```
+## How it works
 
-Open [http://localhost:5173](http://localhost:5173).
+React, TypeScript, Vite and Tailwind CSS. The homepage hydrates for filters, the GitHub calendar, theme and mobile menu. The other pages ship HTML, CSS and a small theme script.
 
-## Build for production
+## Development
 
-```bash
-npm run build
-npm run preview
-```
+Use Node.js 24 and npm. Install with `npm ci`, then run `npm run dev`. For a production-equivalent check run `npm run build` followed by `npm run preview`. The preview server returns a 404 for unknown paths. Vercel applies the production redirects and security headers.
 
-## Customize content
+## Editing
 
-Edit [`src/data/site.ts`](src/data/site.ts) for contact links, projects, skills and milestones. Set `email` and `resumeUrl` to show the optional email and résumé links. For a downloadable PDF, add it to `public` and use a path such as `/resume.pdf`. Edit the intro and biography in `src/components/hero/HeroIntro.tsx` and `src/components/sections/About.tsx`.
+- [Identity and projects](src/data/site.ts) contains education, hometown, public links, skills, milestones, case studies and the navigation list. Update the study year when it changes. Keep public project slugs stable.
+- [Standalone content](src/data/pages.ts) contains the profile, project index, skills, experience, achievements, article, résumé and contact pages. Change the editorial date only when the associated work changes. Add a matching navigation entry in `site.pages` for a new section.
+- [Homepage](src/App.tsx) contains the original sections. [DetailPage](src/ProjectPage.tsx) renders all standalone pages. [Prerendering](src/prerender.tsx) generates metadata, the linked graph and Markdown. Keep all profile links current.
+- [The generator](scripts/generate-pages.mjs) reuses the Vite template, creates social previews, a touch icon, responsive images and the sitemap. [Résumé generation](scripts/resume.mjs) creates the downloadable one-page PDF. Review it visually when the content changes.
+- Use the original transparent 1000 × 1420 portrait, 1600 × 934 JPG and 1440 px wide WebP screenshots. Update each alternative text and height if replacing these files. Original assets stay outside the public directory.
 
-## Hero portrait
+## Checks and deployment
 
-The hero uses `public/portrait.webp` and the About section uses `public/about-photo.png`. The source images for the optimized WebP files are kept in `assets/originals`.
-
-For the hero, use a transparent portrait around 1000 × 1420 pixels.
-
-## Search and sharing
-
-`npm run build` renders the homepage and each `/projects/<slug>/` page into HTML. It also generates `dist/sitemap.xml` and `dist/llms.txt` from the same project data. Use `npm run preview` to inspect production HTML and metadata. Keep published project slugs stable.
-
-The canonical domain is set in `src/data/site.ts`. If it changes, update the sitemap address in `public/robots.txt` too. Keep the trailing slash setting in `vercel.json` consistent with the generated URLs.
-
-## Deploy
-
-Static output is in `dist/` after `npm run build`. Deploy to Vercel, Netlify, or GitHub Pages.
+`npm run build` runs `npm run check:seo` automatically. Publish only `dist/` through the authorized Vercel workflow. Keep `dist-ssr/`, local environment files and test output private. The [audit](SEO_AUDIT.md) records measurements and evidence. [GEO_STRATEGY.md](GEO_STRATEGY.md) covers optional settings, crawl validation, the post-release IndexNow command and the search test plan.

@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { site } from '../../data/site'
 
@@ -171,6 +171,8 @@ const LEVEL_COLORS = {
 }
 
 export function GitHubContributions() {
+  const section = useRef<HTMLElement>(null)
+  const [nearby, setNearby] = useState(false)
   const [weeks, setWeeks] = useState<WeekData[]>([])
   const [stats, setStats] = useState<ContributionStats | null>(null)
   const [loading, setLoading] = useState(true)
@@ -215,14 +217,27 @@ export function GitHubContributions() {
   }, [])
 
   useEffect(() => {
-    loadData()
-  }, [loadData])
+    if (!('IntersectionObserver' in window)) {
+      setNearby(true)
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNearby(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '600px' })
+    observer.observe(section.current!)
+    return () => observer.disconnect()
+  }, [])
 
   // Auto-sync every 5 minutes
   useEffect(() => {
+    if (!nearby) return
+    loadData()
     const interval = setInterval(loadData, 5 * 60 * 1000)
     return () => clearInterval(interval)
-  }, [loadData])
+  }, [loadData, nearby])
 
   const cellSize = 13
   const cellGap = 3
@@ -256,6 +271,7 @@ export function GitHubContributions() {
   return (
     <section
       id="github"
+      ref={section}
       className="bg-page py-16 md:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -274,7 +290,7 @@ export function GitHubContributions() {
               onClick={loadData}
               disabled={loading}
               className="group flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text-secondary transition-all hover:border-accent hover:text-accent disabled:opacity-50"
-              aria-label="Refresh contributions"
+              aria-label="Sync GitHub contributions"
             >
               <svg
                 className={`h-3.5 w-3.5 transition-transform ${loading ? 'animate-spin' : 'group-hover:rotate-180'}`}
@@ -294,9 +310,9 @@ export function GitHubContributions() {
           </div>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-border bg-surface p-6 shadow-sm md:p-8">
+        <div className="mt-10 min-h-[460px] rounded-2xl border border-border bg-surface p-6 shadow-sm md:p-8">
           {/* Stats Row */}
-          {stats && !loading && (
+          {stats && (
             <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="github-stat-card rounded-xl border border-border bg-page p-4 transition-all hover:border-accent/30 hover:shadow-md">
                 <p className="text-2xl font-extrabold text-accent">
@@ -356,7 +372,7 @@ export function GitHubContributions() {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                   />
                 </svg>
-                <p className="text-sm text-text-secondary">
+                <p className="text-sm text-text-secondary" role="status">
                   Fetching contributions…
                 </p>
               </div>
@@ -371,6 +387,7 @@ export function GitHubContributions() {
           ) : (
             <div
               className="github-graph-container relative overflow-x-auto scrollbar-hide"
+              tabIndex={0} role="region" aria-label="Daily contributions"
               onMouseLeave={() => setTooltip(null)}
             >
               {/* Tooltip */}

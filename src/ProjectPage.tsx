@@ -1,34 +1,64 @@
-import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react'
-import { site, type Project } from './data/site'
+import { ArrowUpRight, Download, Github } from 'lucide-react'
+import { profileUrls, repository, site } from './data/site'
+import { updated, type Page } from './data/pages'
+import { Footer } from './components/layout/Footer'
 import { ThemeToggle } from './components/ui/ThemeToggle'
 
-export function ProjectPage({ project }: { project: Project }) {
+export { pages } from './data/pages'
+
+export function DetailPage({ page }: { page: Page }) {
+  const { project, path } = page
+  const blog = path === '/blog/'
+  const resume = path === '/resume/'
+  const date = (iso: string) => <time dateTime={iso}>{new Date(iso).toLocaleDateString('en-GB', {
+    timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+  })}</time>
   return (
     <>
-      <header className="wrap mast-inner flex items-center justify-between">
-        <a href="/#works" className="inline-link"><ArrowLeft size={18} /> All projects</a>
+      <a href="#main" className="skip">Skip to content</a>
+      <header className="wrap mast-inner detail-header" id="top">
+        <nav aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {project && <a href="/projects/">Projects</a>}
+          <span aria-current="page">{page.label}</span>
+        </nav>
         <ThemeToggle />
       </header>
-      <main className="wrap case">
+      <main id="main" className="wrap case">
         <article>
-          <p>Project by <a className="inline-link" rel="author" href="/">{site.displayName}</a></p>
-          <h1>{project.title}</h1>
-          <p className="case-lead">{project.description}</p>
-          <div className="tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
-          <img src={project.image} alt={project.title + ' interface'} fetchPriority="high" />
-          <h2>The problem</h2>
-          <p>{project.challenge}</p>
-          <h2>How it works</h2>
-          <p>{project.solution}</p>
-          <h2>{project.insight}</h2>
-          <p>{project.implementation}</p>
-          <div className="actions">
+          {(project || blog) && <p className="byline">
+            {project ? 'Project' : 'Engineering notes'} by <a href="/about/" rel="author">{site.displayName}</a>
+          </p>}
+          <h1>{page.heading}<span>.</span></h1>
+          <p className="case-lead">{page.lead}</p>
+          {project && <>
+            <div className="tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
+            <img src={project.image} alt={project.alt} width="1440" height={project.height} fetchPriority="high"
+              srcSet={import.meta.env.PROD ? `/small${project.image} 640w, ${project.image} 1440w` : undefined}
+              sizes="(max-width: 880px) 88vw, 780px" />
+            <p className="dates">Repository created {date(project.created)} · Case study updated {date(updated)}</p>
+          </>}
+          {blog && <p className="dates">Written {date(updated)}</p>}
+          {path === '/about/' && <img className="profile-photo" src="/about-photo.jpg" alt={site.displayName + ' in the mountains'} width="1600" height="934" />}
+          {resume && <a className="btn primary mt-6" download href={site.resumeUrl}><Download size={17} /> Download résumé (PDF)</a>}
+          {page.sections.map(section => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.text}</p>
+              {section.code && <pre><code>{section.code}</code></pre>}
+              {section.links && <div className="reading-links">{section.links.map(([name, url]) => (
+                <a key={url} href={url} rel={profileUrls.includes(url) ? 'me' : undefined} aria-label={name + ' · ' + section.title}>{name} <ArrowUpRight size={15} /></a>
+              ))}</div>}
+            </section>
+          ))}
+          {project && <div className="actions">
             {project.demo && <a className="btn primary" href={project.demo}>Live demo <ArrowUpRight size={17} /></a>}
-            <a className="btn outline" href={site.github + '/' + project.repo}><Github size={17} /> View source</a>
-          </div>
+            <a className="btn outline" href={repository(project)}><Github size={17} /> View source</a>
+            <a className="inline-link" href="/#works">All projects</a>
+          </div>}
         </article>
-        <footer><a href="/">Lakshya Kumar Singh</a><a href="/#contact">Let’s talk <ArrowUpRight size={17} /></a></footer>
       </main>
+      <Footer top="#top" />
     </>
   )
 }

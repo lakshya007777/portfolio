@@ -2,16 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark')
-      } catch {}
-    </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/theme.js"></script>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#6240dc" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lakshya Kumar Singh | Web Developer &amp; UI Designer</title>
+    <title>Lakshya Kumar Singh | Web Developer, UI Designer &amp; CSBS Student</title>
   </head>
   <body>
+    <noscript><style>.filters, .menu, .game, .progress, #github button, #github [role=status], #github .animate-spin, button[aria-pressed]{display:none!important}.nav{display:flex;position:static;transform:none;flex-wrap:wrap}.mast-inner{flex-wrap:wrap;height:auto}.mast{position:static}</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

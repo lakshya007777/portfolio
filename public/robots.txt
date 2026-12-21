@@ -1,4 +1,13 @@
+# Search, browsing and user-requested retrieval use the public rule.
 User-agent: *
 Allow: /
+
+# Exclude model training and bulk datasets, including mixed-use controls.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Disallow: /
 
 Sitemap: https://www.lakshyasingh.dev/sitemap.xml

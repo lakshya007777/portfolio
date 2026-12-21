@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion, useScroll } from 'framer-motion'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/hero/Hero'
@@ -13,10 +12,8 @@ import type { Category } from './data/site'
 
 export default function App() {
   const [category, setCategory] = useState<Category | 'All'>('All')
-  const { scrollYProgress } = useScroll()
-  const reduced = useReducedMotion()
   useEffect(() => {
-    if (reduced || !('IntersectionObserver' in window)) return
+    if (!('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
@@ -26,13 +23,29 @@ export default function App() {
     })
     document.querySelectorAll('main > section:not(#home)').forEach(el => observer.observe(el))
     return () => observer.disconnect()
-  }, [reduced])
+  }, [])
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: scroll()')) return
+    const bar = document.querySelector<HTMLElement>('.progress')!
+    const update = () => {
+      const height = document.documentElement.scrollHeight - innerHeight
+      bar.style.transform = 'scaleX(' + (height > 0 ? scrollY / height : 0) + ')'
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
   return (
     <>
-      <motion.div aria-hidden="true" className="progress" style={{ scaleX: scrollYProgress }} />
+      <a href="#main" className="skip">Skip to content</a>
+      <div aria-hidden="true" className="progress" />
       <Header />
-      <main>
+      <main id="main">
         <Hero choose={setCategory} />
         <Works category={category} choose={setCategory} />
         <About />

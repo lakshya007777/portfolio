@@ -11,7 +11,8 @@ export function ThemeToggle() {
   }
   return (
     <button className="circle" aria-label="Dark mode" aria-pressed={dark} onClick={toggle}>
-      {dark ? <Sun size={19} /> : <Moon size={19} />}
+      <Sun className="theme-sun" size={19} />
+      <Moon className="theme-moon" size={19} />
     </button>
   )
 }

@@ -8,14 +8,16 @@ function ProjectCard({ project }: { project: Project }) {
     <article className="project">
       <a className="preview" href={project.demo || site.github + '/' + project.repo}
         aria-label={project.title + (project.demo ? ' live demo' : ' repository')} target="_blank" rel="noreferrer">
-        <img src={project.image} alt={project.title + ' interface'} loading="lazy" />
+        <img src={project.image} alt={project.alt} width="1440" height={project.height} loading="lazy"
+          srcSet={import.meta.env.PROD ? `/small${project.image} 640w, ${project.image} 1440w` : undefined}
+          sizes="(max-width: 700px) 90vw, (max-width: 1100px) 44vw, 580px" />
       </a>
       <div className="project-body">
         <div className="tags">{project.stack.map(skill => <span key={skill}>{skill}</span>)}</div>
         <h3><a href={'/projects/' + project.slug + '/'}>{project.title}</a></h3>
         <p>{project.description}</p>
         <details>
-          <summary>Case study <Plus size={17} /></summary>
+          <summary>Case study<span className="sr-only"> for {project.title}</span> <Plus size={17} /></summary>
           <h4>The problem</h4>
           <p>{project.challenge}</p>
           <h4>How it works</h4>
@@ -53,6 +55,7 @@ export function Works({ category, choose }: Props) {
         <div className={'projects' + (visible.length === 5 ? ' featured' : '')}>
           {visible.map(project => <ProjectCard project={project} key={project.repo} />)}
         </div>
+        <a className="inline-link mt-6" href="/projects/">Explore the project library <ArrowUpRight size={15} /></a>
       </div>
     </section>
   )

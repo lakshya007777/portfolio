@@ -1,16 +1,20 @@
 import { ArrowUpRight, Plus } from 'lucide-react'
-import { site } from '../../data/site'
+import { achievements, site } from '../../data/site'
 
 export function Achievements() {
   return (
     <section className="band" id="achievements">
       <div className="wrap experience">
         <div>
-          <h2>Experience &<br /> achievements<span>.</span></h2>
+          <h2>Experience &amp;<br /> achievements<span>.</span></h2>
           <div className="stats">
-            {site.achievements.map(([number, label]) => (
+            {achievements.map(([number, label]) => (
               <div key={label}><strong>{number}</strong>{label}</div>
             ))}
+          </div>
+          <div className="reading-links">
+            <a href="/experience/">Project history <ArrowUpRight size={15} /></a>
+            <a href="/achievements/">Hackathons and certificates <ArrowUpRight size={15} /></a>
           </div>
         </div>
         <div className="timeline">
