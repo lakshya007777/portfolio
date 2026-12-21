@@ -4,9 +4,13 @@ import { site } from '../../data/site'
 export function PillNav({ menu }: { menu: RefObject<HTMLDialogElement | null> }) {
   const [active, setActive] = useState('home')
   useEffect(() => {
-    const sections = [...document.querySelectorAll<HTMLElement>('main > section')]
+    const sections = [...document.querySelectorAll<HTMLElement>('main > section, #github')]
     function update() {
-      const current = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * 0.36).at(-1)
+      const current = sections.filter(section => {
+        // Keep About active until its nested chart reaches the header.
+        const threshold = section.id === 'github' ? 130 : innerHeight * 0.36
+        return section.getBoundingClientRect().top <= threshold
+      }).at(-1)
       setActive(current?.id === 'services' ? 'about' : current?.id || 'home')
     }
     update()

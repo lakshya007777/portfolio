@@ -53,7 +53,7 @@ export const site = {
   ],
   nav: [
     ['home', 'Home'], ['works', 'Work'], ['about', 'About'],
-    ['achievements', 'Experience'], ['github', 'GitHub'],
+    ['github', 'GitHub'], ['achievements', 'Experience'],
   ],
   skills: [
     ['Frontend', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS'],

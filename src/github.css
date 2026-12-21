@@ -1,0 +1,148 @@
+/* GitHub activity in the homepage profile */
+#github {
+  --panel-pad: clamp(18px, 2.25vw, 40px);
+  --dial: clamp(108px, 8.5vw, 132px);
+  --track: #2b2b30;
+  --divider: #e4e4e6;
+  --empty: #161b22;
+  --positive: #087f41;
+  padding: var(--panel-pad) var(--panel-pad) calc(var(--panel-pad) * .6);
+  background: #f6f6f6;
+  border: 1px solid var(--divider);
+  border-radius: clamp(18px, 1.5vw, 24px);
+  color: var(--color-text-secondary);
+  font-size: clamp(13px, 1vw, 15px);
+  scroll-margin-top: 20px;
+}
+.dark #github {
+  --track: #414355;
+  --divider: var(--color-border);
+  --empty: #232635;
+  --positive: #55da8e;
+  background: var(--color-page);
+}
+.github-overview {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  padding-bottom: var(--panel-pad);
+  border-bottom: 1px solid var(--divider);
+}
+.github-metric { display: grid; justify-items: center; gap: 14px; }
+.github-metric.blue { --ring: #3b82f6; }
+.github-metric.amber { --ring: #f59e0b; }
+.github-metric.green { --ring: #22c55e; }
+.github-metric.purple { --ring: #818cf8; }
+.github-dial {
+  display: grid;
+  place-items: center;
+  width: var(--dial);
+  height: var(--dial);
+  color: var(--ring);
+  font-size: clamp(10px, .82vw, 12px);
+}
+.github-dial svg, .github-reading { grid-area: 1 / 1; }
+.github-dial svg { width: 100%; }
+.github-dial .needle, .github-reading strong, .github-year strong { color: var(--color-text-primary); }
+.github-reading { text-align: center; line-height: 1.3; color: var(--color-text-secondary); }
+.github-reading strong, .github-year strong {
+  display: block;
+  font-size: clamp(24px, 1.95vw, 30px);
+  letter-spacing: -.045em;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 2px;
+}
+.github-reading span { display: block; max-width: 7.5em; }
+.gauge .github-reading { transform: translateY(calc(var(--dial) * .24)); }
+.github-caption { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.github-caption svg { color: var(--ring); }
+.blue .github-caption svg { color: currentColor; }
+.github-year { display: grid; justify-items: end; text-align: right; gap: 12px; }
+.github-year strong { font-size: clamp(30px, 2.65vw, 40px); margin-bottom: 4px; }
+.github-year span { display: block; max-width: 10em; text-wrap: balance; }
+.github-year b { display: flex; justify-content: flex-end; align-items: center; font-size: 1.18em; color: var(--positive); margin-bottom: 4px; }
+.github-year b.decline { color: var(--color-text-secondary); }
+
+/* Keep the weekday column fixed when the year is wider than the viewport. */
+.github-calendar {
+  --label-height: 28px;
+  --row-gap: clamp(3px, .22vw, 4px);
+  margin-top: calc(var(--panel-pad) * .85);
+  font-size: clamp(11px, .9vw, 13px);
+}
+.github-chart { display: flex; gap: clamp(8px, .8vw, 14px); }
+.github-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  row-gap: var(--row-gap);
+  text-align: right;
+  align-items: center;
+  padding-block: var(--label-height) 3px;
+  line-height: 1;
+}
+/* Anchor overflow to the latest week and keep dates in chronological order. */
+.github-scroll { flex: 1; direction: rtl; overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
+.github-scroll::-webkit-scrollbar { display: none; }
+.github-weeks {
+  direction: ltr;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: var(--row-gap) clamp(4px, .4vw, 8px);
+  padding-block: var(--label-height) 3px;
+  min-width: 840px;
+}
+.github-cell, .github-key i { border-radius: 3px; background: var(--empty); }
+.github-cell { position: relative; width: 100%; aspect-ratio: 1; }
+.github-cell[data-month]::before {
+  content: attr(data-month);
+  position: absolute;
+  top: calc(-1 * var(--label-height) + 3px);
+  left: 0;
+  pointer-events: none;
+}
+.github-cell:nth-child(n + 365)::before { left: auto; right: 0; }
+.github-cell:is(:hover, :focus-visible) { outline: 2px solid var(--color-text-primary); outline-offset: 1px; }
+.github-calendar [data-level="1"] { background: #0e4429; }
+.github-calendar [data-level="2"] { background: #006d32; }
+.github-calendar [data-level="3"] { background: #26a641; }
+.github-calendar [data-level="4"] { background: #39d353; }
+.github-key, .github-key div, .github-footer, .github-footer a, .github-status { display: flex; align-items: center; }
+.github-key { justify-content: space-between; margin-top: 12px; gap: 8px; }
+.github-key div { gap: 4px; }
+.github-key i { width: clamp(12px, 1vw, 16px); aspect-ratio: 1; }
+.github-key i:first-child { margin-left: 4px; }
+.github-key i:last-child { margin-right: 4px; }
+.github-footer {
+  font-size: 13px;
+  border-top: 1px solid var(--divider);
+  padding-top: 18px;
+  margin-top: 24px;
+  gap: 12px;
+}
+.github-footer a { margin-right: auto; font-weight: 700; gap: 7px; }
+.github-footer a:hover { color: var(--color-accent); }
+.github-footer .btn { min-height: 36px; padding-inline: 14px; gap: 6px; font-size: 13px; }
+.github-footer .btn:disabled { opacity: .65; cursor: wait; }
+.github-status { justify-content: center; min-height: clamp(320px, 27vw, 440px); gap: 12px; text-align: center; }
+@media (max-width: 840px) {
+  .github-overview { grid-template-columns: repeat(4, 1fr); gap: 22px 8px; }
+  .github-year { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  .github-year div:first-child { text-align: left; }
+  .github-year span { max-width: none; }
+  .github-year strong { font-size: 24px; }
+}
+@media (max-width: 600px) {
+  .github-overview { grid-template-columns: 1fr 1fr; }
+  .github-metric { gap: 8px; }
+  .github-year { font-size: 12px; }
+  .github-year span { max-width: 10em; }
+  .github-footer span { display: none; }
+  .github-footer { margin-top: 12px; padding-top: 14px; }
+  .github-status { min-height: 540px; }
+  .github-key { flex-direction: column-reverse; align-items: end; }
+  .github-key span { min-height: 1.5em; align-self: center; }
+}

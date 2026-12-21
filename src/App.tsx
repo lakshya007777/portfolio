@@ -6,7 +6,6 @@ import { Works } from './components/sections/Works'
 import { Services } from './components/sections/Services'
 import { About } from './components/sections/About'
 import { Achievements } from './components/sections/Achievements'
-import { GitHubContributions } from './components/sections/GitHubContributions'
 import { Contact } from './components/sections/Contact'
 import type { Category } from './data/site'
 
@@ -51,7 +50,6 @@ export default function App() {
         <About />
         <Services />
         <Achievements />
-        <GitHubContributions />
         <Contact />
       </main>
       <Footer />
