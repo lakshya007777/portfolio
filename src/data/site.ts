@@ -6,20 +6,20 @@ export type Project = {
   image: string
   alt: string
   height: number
-  created: string
+  caseUpdated?: string
   architecture: string
   privacy: string
   next: string
-  source: string
-  repo: string
-  demo?: string
   description: string
   stack: string[]
   challenge: string
   solution: string
   insight: string
   implementation: string
-}
+} & (
+  | { repo: string; source: string; created: string; demo?: string }
+  | { repo?: never; source?: never; created?: never; demo: string }
+)
 
 const hometown = { city: 'Madhubani', state: 'Bihar' }
 const handle = 'lakshya007777'
@@ -53,7 +53,7 @@ export const site = {
   ],
   nav: [
     ['home', 'Home'], ['works', 'Work'], ['about', 'About'],
-    ['github', 'GitHub'], ['achievements', 'Experience'],
+    ['github', 'GitHub'], ['services', 'Skills'], ['achievements', 'Experience'],
   ],
   skills: [
     ['Frontend', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
@@ -85,7 +85,8 @@ export const profiles = [...professionalProfiles, ['Instagram · @' + site.handl
 export const profileUrls = profiles.map(([, url]) => url)
 export const profileSummary = `${site.displayName} is a web developer and UI designer from ${site.hometown}. He built Fairness Audit and Deadline Guardian AI and uses @${site.handle} on GitHub and Instagram.`
 export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
-export const repository = (project: Project) => site.github + '/' + project.repo
+export const repository = (project: Project) => project.repo ? site.github + '/' + project.repo : undefined
+export const demoLabel = (project: Project) => project.repo ? 'Live demo' : 'Visit website'
 
 export const projects: Project[] = [
   {
@@ -170,6 +171,25 @@ export const projects: Project[] = [
     solution: 'I kept the timer and its three controls in the center and moved the weather into a small corner widget. Fixed-width digits keep the display steady as it counts.',
     insight: 'How does the timer handle a slow screen update?',
     implementation: 'A browser can delay an interval while it does other work. I calculate elapsed time from the difference between timestamps on each update. That way a late redraw catches up on the next tick. The weather widget separately requests current conditions from Open-Meteo using coordinates from the browser.',
+  },
+  {
+    slug: 'pushpraj-tripathi-portfolio',
+    title: 'Pushpraj Tripathi’s Portfolio',
+    category: ['Web'],
+    image: '/pushpraj.webp',
+    alt: 'Illustrated cover of Pushpraj Tripathi’s portfolio with GitHub activity and tech stack cards',
+    height: 720,
+    caseUpdated: '2026-12-22',
+    demo: 'https://www.pushprajtripathi.dev/',
+    description: 'I built a portfolio for Pushpraj Tripathi that brings his web and AI projects, GitHub activity and résumé together.',
+    stack: ['UI design', 'Responsive web design', 'GitHub activity'],
+    challenge: 'Someone looking at Pushpraj’s work might want to try a demo, read the code or just find his résumé. Each of those visits starts on the same page.',
+    solution: 'I put the résumé in the header and gave each project a short description and technology labels. Visitors can open a demo or look at the source from the project card.',
+    architecture: 'The site uses a single scrolling page. Section links take visitors to the biography, project gallery and tech stack. The GitHub calendar sits alongside the biography so the project gallery can focus on what Pushpraj built.',
+    insight: 'How do you make a long list of tools easy to scan?',
+    implementation: 'I paired each tool with its name and arranged the tools in two rows. A visitor can spot a familiar language quickly, then check the project cards to see how Pushpraj used it.',
+    privacy: 'The portfolio links to public GitHub profiles and project demos. Each demo runs on its own site and handles visitor data separately.',
+    next: 'I’d add a short note to each project explaining one technical decision, so visitors can learn how Pushpraj approached the work before opening the source.',
   },
   {
     slug: 'netflix-landing-page',

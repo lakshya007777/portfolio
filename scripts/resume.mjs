@@ -49,7 +49,8 @@ export async function createResume({ site, projects, education, campus }) {
   for (const project of projects.slice(0, 4)) {
     text(project.title, y, 14, bold, ink)
     link('Case study', site.url + 'projects/' + project.slug + '/', 421, y)
-    link('Code', site.github + '/' + project.repo, 519, y)
+    if (project.repo) link('Code', site.github + '/' + project.repo, 519, y)
+    else if (project.demo) link('Site', project.demo, 519, y)
     text(project.stack.join('  /  '), y - 17, 10, bold, purple)
     y -= 36
     let line = ''

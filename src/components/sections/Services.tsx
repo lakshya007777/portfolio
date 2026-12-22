@@ -1,31 +1,24 @@
-import { site } from '../../data/site'
-import { ArrowUpRight, Braces, Layers, PenTool } from 'lucide-react'
-
-const icons = [Layers, PenTool, Braces]
+import { useState } from 'react'
+import { ArrowUpRight, Pause, Play } from 'lucide-react'
+import { TechStack } from '../ui/TechStack'
 
 export function Services() {
+  const [moving, setMoving] = useState(true)
   return (
     <section id="services" className="wrap skills">
-      <h2>Skills & tools<span>.</span></h2>
-      <div className="skill-grid">
-        {site.skills.map(([label, ...items], i) => {
-          const Icon = icons[i]
-          return (
-            <article key={label}>
-              <span className="tile"><Icon /></span>
-              <h3>{label}</h3>
-              <div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div>
-            </article>
-          )
-        })}
+      <div className="stack-heading">
+        <h2>Tech Stack<span>.</span></h2>
+        <button className="circle stack-toggle" onClick={() => setMoving(value => !value)}
+          aria-label={moving ? 'Pause and show all skills' : 'Animate skills'}>
+          {moving ? <Pause size={18} /> : <Play size={18} />}
+        </button>
       </div>
-      <p className="current">
-        <strong>Currently building</strong>
-        <span>This portfolio, with React, TypeScript and Tailwind CSS.</span>
-        <a className="inline-link" href={site.github + '/portfolio'} target="_blank" rel="noreferrer">
-          Explore the code <ArrowUpRight size={15} />
-        </a>
+      <p className="stack-intro">
+        I sketch layouts in Figma and turn them into responsive interfaces with React, TypeScript and Tailwind CSS.
+        For Fairness Audit, I used Python to compare predictions. For Bumble bEEs, I used JavaScript to make the targets move.
       </p>
+      <TechStack animated={moving} />
+      <a className="inline-link" href="/skills/">See these skills in practice <ArrowUpRight size={16} /></a>
     </section>
   )
 }

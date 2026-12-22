@@ -31,13 +31,15 @@ const website = {
 
 function software(p: Project) {
   const path = projectPath(p)
+  const source = repository(p)
   const code = {
     '@type': 'SoftwareSourceCode', ...ref(path + '#code'),
-    name: p.title, description: p.description, url: absolute(path),
-    image: absolute(p.image), codeRepository: repository(p), author, keywords: p.stack,
-    ...(p.demo && { targetProduct: ref(path + '#app') }),
+    name: p.title, description: p.description, url: source ? absolute(path) : p.demo,
+    image: absolute(p.image), author, keywords: p.stack,
+    ...(source && { codeRepository: source }),
+    ...(source && p.demo && { targetProduct: ref(path + '#app') }),
   }
-  if (!p.demo) return [code]
+  if (!source || !p.demo) return [code]
   return [code, {
     '@type': 'SoftwareApplication', ...ref(path + '#app'), name: p.title,
     url: p.demo, screenshot: absolute(p.image), description: p.description,
@@ -51,6 +53,7 @@ function graphFor(page: Page, keywords: string[], image: string) {
   const blog = path === '/blog/'
   const profile = path === '/' || path === '/about/'
   const article = !!project || blog
+  const dateModified = project?.caseUpdated ?? updated
   const type = path === '/' ? 'ProfilePage' : path === '/about/' ? ['AboutPage', 'ProfilePage']
     : path === '/contact/' ? 'ContactPage' : path === '/projects/' ? 'CollectionPage' : 'WebPage'
   const links = [['Home', '/'], ...(project ? [['Projects', '/projects/']] : []), [label, path]]
@@ -63,16 +66,16 @@ function graphFor(page: Page, keywords: string[], image: string) {
     description, keywords, inLanguage: 'en', author, isPartOf: ref('#website'),
     ...(path !== '/' && { breadcrumb: ref(path + '#breadcrumbs') }),
     ...(profile || path === '/resume/' ? { mainEntity: author } : { about: author }),
-    ...(article && { mainEntity: ref(path + '#article'), dateModified: updated }),
+    ...(article && { mainEntity: ref(path + '#article'), dateModified }),
     ...(path === '/resume/' && { hasPart: ref('#resume') }),
     ...((path === '/' || path === '/projects/') && { hasPart: projects.map(p => ref(projectPath(p) + '#code')) }),
   }
   const content = {
     '@type': blog ? 'BlogPosting' : 'Article', ...ref(path + '#article'),
     mainEntityOfPage: ref(path + '#page'), headline: page.heading, author, publisher: author,
-    description, image, dateModified: updated, inLanguage: 'en',
+    description, image, dateModified, inLanguage: 'en',
     ...(blog && { dateCreated: updated, about: ref('/projects/weather-stopwatch/#code') }),
-    ...(project && { about: ref(path + '#code'), citation: repository(project) }),
+    ...(project && { about: ref(path + '#code'), citation: repository(project) ?? project.demo }),
   }
   const resume = {
     '@type': 'CreativeWork', ...ref('#resume'), name: site.displayName + ' résumé',
@@ -143,7 +146,11 @@ export const overview = [
   '## Skills', '', ...site.skills.map(([title, ...items]) => '- ' + title + ' — ' + items.join(', ')), '',
   '## Portfolio pages', '', ...site.pages.map(([name, url]) => '- ' + link(name, url)), '',
   '## Project case studies', '',
-  ...projects.map(p => '- ' + link(p.title, projectPath(p)) + ' — ' + p.description + ' ' + link('Source', repository(p)) + (p.demo ? ' · ' + link('Demo', p.demo) : '')),
+  ...projects.map(p => {
+    const source = repository(p)
+    const links = [source && link('Source', source), p.demo && link(source ? 'Demo' : 'Website', p.demo)]
+    return '- ' + link(p.title, projectPath(p)) + ' — ' + p.description + ' ' + links.filter(Boolean).join(' · ')
+  }),
   '', '## Further reading', '', '- ' + link('Expanded portfolio in Markdown', '/llms-full.txt'), '',
 ].join('\n')
 export const full = [
@@ -151,7 +158,8 @@ export const full = [
   ...pages.map(page => [
     '## ' + link(page.heading, page.path), '', page.lead, '',
     ...(page.project ? ['By ' + site.displayName + ' · ' + page.project.stack.join(', '),
-      'Repository created ' + page.project.created + ' · Case study updated ' + updated, ''] : []),
+      (page.project.created ? 'Repository created ' + page.project.created + ' · ' : '') +
+      'Case study updated ' + (page.project.caseUpdated ?? updated), ''] : []),
     ...(page.path === '/blog/' ? ['By ' + site.displayName + ' · Written ' + updated, ''] : []),
     ...page.sections.flatMap(s => [
       '### ' + s.title, '', s.text, '',

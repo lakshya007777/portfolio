@@ -11,7 +11,7 @@ export function PillNav({ menu }: { menu: RefObject<HTMLDialogElement | null> })
         const threshold = section.id === 'github' ? 130 : innerHeight * 0.36
         return section.getBoundingClientRect().top <= threshold
       }).at(-1)
-      setActive(current?.id === 'services' ? 'about' : current?.id || 'home')
+      setActive(current?.id || 'home')
     }
     update()
     window.addEventListener('scroll', update, { passive: true })

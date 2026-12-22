@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './github.css';
+@import './skills.css';
 @font-face {
   font-family: 'Manrope Variable';
   font-style: normal;
@@ -139,17 +140,16 @@ h1 { font-size: min(5.65vw, 80px); line-height: 1.06; letter-spacing: -.052em; }
 }
 .filters button:hover { background: var(--color-page); }
 .filters [aria-pressed=true], .filters [aria-pressed=true]:hover { background: var(--color-text-primary); color: var(--color-surface); }
-.projects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; align-items: start; }
-.project, .skill-grid article {
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
+.project {
   border-radius: 24px; background: var(--color-surface); border: 1px solid var(--color-border); overflow: hidden;
 }
-.project { grid-column: span 3; transition: box-shadow .3s ease; }
+.project { transition: box-shadow .3s ease; }
 .project:hover { box-shadow: 0 12px 36px #26224d10; }
-.featured .project:nth-child(n+3) { grid-column: span 2; }
 .preview { display: grid; place-items: center; aspect-ratio: 2/1; overflow: hidden; background: #101116; }
 .preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform .5s; }
 .preview:hover img { transform: scale(1.035); }
-.project-body, .skill-grid article { padding: clamp(20px, 2vw, 30px); }
+.project-body { padding: clamp(20px, 2vw, 30px); }
 .tags { gap: 7px; flex-wrap: wrap; }
 .tags span { padding: 5px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; color: var(--color-text-secondary); background: var(--color-page); }
 .project h3 { margin: 18px 0 9px; }
@@ -203,11 +203,6 @@ details[open] summary > svg:last-child { transform: rotate(45deg); }
 .about-links { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; }
 .game[open] { width: 100%; }
 .game summary { color: var(--color-accent); }
-.skills { padding-block: clamp(64px, 6vw, 100px); }
-.skill-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
-.skill-grid h3 { margin: 22px 0 16px; }
-.current { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 24px; }
-.current strong { color: var(--color-text-primary); }
 .experience { align-items: flex-start; }
 .stats { margin-top: 40px; gap: 24px; font-size: 13px; color: var(--color-text-secondary); }
 .stats strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -.05em; color: var(--color-accent); }
@@ -227,7 +222,6 @@ footer { padding-block: 26px; color: var(--color-text-secondary); font-size: 13p
   .hero { min-height: 500px; grid-template-columns: 42% 34% 24%; }
   .disciplines a { padding: 10px; gap: 8px; }
   .tile { width: 38px; height: 38px; }
-  .featured .project:nth-child(n+3) { grid-column: span 3; }
   .intro { padding-block: 44px 58px; }
   .actions { gap: 10px; }
   .btn { padding-inline: 17px; }
@@ -330,7 +324,7 @@ html:has(#mobile-menu[open]) { overflow: hidden; }
   .timeline { width: 100%; }
   .experience br { display: none; }
   .stats { margin-top: 20px; gap: 24px; }
-  .projects, .skill-grid { gap: 16px; }
+  .projects { gap: 16px; }
 }
 @media (max-width: 700px) {
   .detail-header nav { gap: 6px; font-size: 13px; }
@@ -351,7 +345,7 @@ html:has(#mobile-menu[open]) { overflow: hidden; }
   .disciplines a > svg { display: none; }
   .tile { width: 35px; height: 35px; border-radius: 10px; }
   .tile svg { width: 19px; }
-  .projects, .skill-grid { display: flex; flex-direction: column; align-items: stretch; gap: 21px; }
+  .projects { grid-template-columns: minmax(0, 1fr); gap: 21px; }
   .filters { gap: 2px; width: 100%; justify-content: space-between; }
   .filters button { font-size: 13px; padding: 11px clamp(8px, 3vw, 19px); }
   .work-head { gap: 20px; margin-bottom: 22px; }

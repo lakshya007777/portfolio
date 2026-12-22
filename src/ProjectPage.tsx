@@ -1,8 +1,9 @@
 import { ArrowUpRight, Download, Github } from 'lucide-react'
-import { profileUrls, repository, site } from './data/site'
+import { demoLabel, profileUrls, repository, site } from './data/site'
 import { updated, type Page } from './data/pages'
 import { Footer } from './components/layout/Footer'
 import { ThemeToggle } from './components/ui/ThemeToggle'
+import { TechStack } from './components/ui/TechStack'
 
 export { pages } from './data/pages'
 
@@ -31,12 +32,16 @@ export function DetailPage({ page }: { page: Page }) {
           </p>}
           <h1>{page.heading}<span>.</span></h1>
           <p className="case-lead">{page.lead}</p>
+          {path === '/skills/' && <TechStack />}
           {project && <>
             <div className="tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
             <img src={project.image} alt={project.alt} width="1440" height={project.height} fetchPriority="high"
               srcSet={import.meta.env.PROD ? `/small${project.image} 640w, ${project.image} 1440w` : undefined}
               sizes="(max-width: 880px) 88vw, 780px" />
-            <p className="dates">Repository created {date(project.created)} · Case study updated {date(updated)}</p>
+            <p className="dates">
+              {project.created && <>Repository created {date(project.created)} · </>}
+              Case study updated {date(project.caseUpdated ?? updated)}
+            </p>
           </>}
           {blog && <p className="dates">Written {date(updated)}</p>}
           {path === '/about/' && <img className="profile-photo" src="/about-photo.jpg" alt={site.displayName + ' in the mountains'} width="1600" height="934" />}
@@ -52,8 +57,8 @@ export function DetailPage({ page }: { page: Page }) {
             </section>
           ))}
           {project && <div className="actions">
-            {project.demo && <a className="btn primary" href={project.demo}>Live demo <ArrowUpRight size={17} /></a>}
-            <a className="btn outline" href={repository(project)}><Github size={17} /> View source</a>
+            {project.demo && <a className="btn primary" href={project.demo}>{demoLabel(project)} <ArrowUpRight size={17} /></a>}
+            {project.repo && <a className="btn outline" href={repository(project)}><Github size={17} /> View source</a>}
             <a className="inline-link" href="/#works">All projects</a>
           </div>}
         </article>

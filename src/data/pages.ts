@@ -1,4 +1,4 @@
-import { bio, campus, course, education, educationIntro, professionalProfiles, profiles, profileSummary, projectPath, projects, repository, site, type Project } from './site'
+import { bio, campus, course, demoLabel, education, educationIntro, professionalProfiles, profiles, profileSummary, projectPath, projects, repository, site, type Project } from './site'
 
 export const absolute = (path: string) => new URL(path, site.url).href
 export const updated = '2026-12-21'
@@ -19,10 +19,14 @@ export type Page = {
   project?: Project
 }
 
-const projectLinks = (project: Project) => [
-  ['Case study', projectPath(project)], ['GitHub', repository(project)],
-  ...(project.demo ? [['Live demo', project.demo]] : []),
-]
+const projectLinks = (project: Project) => {
+  const source = repository(project)
+  return [
+    ['Case study', projectPath(project)],
+    ...(source ? [['GitHub', source]] : []),
+    ...(project.demo ? [[demoLabel(project), project.demo]] : []),
+  ]
+}
 const skills = [
   'I build interfaces with React and TypeScript. In this portfolio the filter buttons update the project grid, while ordinary links take you to case studies even when JavaScript is off.',
   'I sketch layouts and prototype interactions in Figma. In the stopwatch, I kept the time large and the weather panel small so a runner can read the digits at a glance.',
@@ -51,7 +55,7 @@ export const pages: Page[] = [
   {
     path: '/projects/', label: 'Projects', heading: 'Project library',
     title: 'Web, AI and Game Projects | Lakshya Kumar Singh',
-    description: 'Explore Fairness Audit, Deadline Guardian AI and three browser projects by Lakshya Kumar Singh. Read the engineering notes, run demos and inspect the source.',
+    description: 'Explore Lakshya Kumar Singh’s web projects, from Pushpraj Tripathi’s portfolio to Fairness Audit, Deadline Guardian AI and browser games.',
     lead: 'I’m ' + site.displayName + '. Here are the problems I chose to work on, how each project works and where to find the code.',
     sections: projects.map(projectSummary),
   },
@@ -62,7 +66,7 @@ export const pages: Page[] = [
     lead: 'My work starts with the interaction. What does someone need to see, what can they change and what should happen when they do?',
     sections: [
       { title: 'Frontend development', text: skills[0], links: [['Portfolio source', site.github + '/portfolio'], ['Deadline Guardian AI', '/projects/deadline-guardian-ai/']] },
-      { title: 'Interface design', text: skills[1], links: [['Weather Stopwatch', '/projects/weather-stopwatch/'], ['Landing page study', '/projects/netflix-landing-page/']] },
+      { title: 'Interface design', text: skills[1], links: [['Pushpraj Tripathi’s portfolio', '/projects/pushpraj-tripathi-portfolio/'], ['Weather Stopwatch', '/projects/weather-stopwatch/'], ['Landing page study', '/projects/netflix-landing-page/']] },
       { title: 'Programming and data', text: skills[2], links: [['Fairness Audit', '/projects/fairness-audit/'], ['Bumble bEEs', '/projects/bumble-bees/']] },
       { title: 'How I check my work', text: 'For this portfolio, I test the production HTML as well as the interactive site. A project link should reach the right page, the page should identify its author and a reader should be able to follow the explanation without running a script.', links: [['Read my engineering notes', '/blog/']] },
     ],
@@ -130,7 +134,9 @@ export const pages: Page[] = [
     sections: [
       { title: 'The problem', text: project.challenge },
       { title: 'How it works', text: project.solution },
-      { title: 'Architecture', text: project.architecture, links: [['Inspect the implementation on GitHub', repository(project) + '/blob/main/' + project.source]] },
+      { title: 'Architecture', text: project.architecture, links: project.repo
+        ? [['Inspect the implementation on GitHub', repository(project) + '/blob/main/' + project.source]]
+        : undefined },
       { title: project.insight, text: project.implementation },
       { title: 'Privacy and security', text: project.privacy },
       { title: 'What I’d improve next', text: project.next },
