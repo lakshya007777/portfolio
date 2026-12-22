@@ -1,8 +1,10 @@
-import { bio, campus, course, demoLabel, education, educationIntro, professionalProfiles, profiles, projectPath, projects, repository, site, type Project } from './site'
+import { bio, campus, course, demoLabel, education, educationIntro, professionalProfiles, profileProjects, profiles, projectPath, projects, repository, site, sourceLink, type Project } from './site'
 
 export const absolute = (path: string) => new URL(path, site.url).href
 export const updated = '2026-12-21'
+export const profileUpdated = '2026-12-22'
 export type Section = {
+  id?: string
   title: string
   text: string
   links?: string[][]
@@ -10,6 +12,7 @@ export type Section = {
 }
 export type Page = {
   path: string
+  modified?: string
   label: string
   heading: string
   title: string
@@ -40,23 +43,26 @@ const projectSummary = (project: Project): Section => ({
 const stopwatch = projects.find(p => p.slug === 'weather-stopwatch')!
 export const pages: Page[] = [
   {
-    path: '/about/', label: 'About', heading: 'About ' + site.alternateName,
+    path: '/about/', label: 'About', heading: 'About ' + site.alternateName, modified: profileUpdated,
     title: `${site.alternateName} | Web Developer from ${site.hometown}`,
-    description: `Meet ${site.alternateName}, a web developer and UI designer from ${site.hometown}. Explore his work on Fairness Audit and Deadline Guardian AI.`,
-    lead: `I’m ${site.displayName}, a web developer and UI designer from ${site.hometown}. I go by ${site.alternateName} on LinkedIn and @${site.handle} on GitHub and Instagram.`,
+    description: `${site.alternateName} (${site.displayName}) is a web developer from ${site.hometown}. He built Fairness Audit and Deadline Guardian AI. Find his code on GitHub.`,
+    lead: `I’m ${site.displayName}, a web developer and UI designer from ${site.hometown}. I go by ${site.alternateName} on LinkedIn and publish my code as @${site.handle} on GitHub.`,
     sections: [
+      { id: 'education', title: 'Where I study', text: educationIntro + ' I started programming in C and C++ before moving to web development.' },
       { title: 'What I build', text: 'I design interfaces in Figma and build web apps with React and TypeScript. I also make 2D games in JavaScript. I like projects that start with a question I can test, like whether my aim actually improves after a week of practice.', links: [['Explore my skills', '/skills/'], ['How I built Bumble bEEs', '/projects/bumble-bees/']] },
-      { title: 'Education', text: educationIntro + ' I started programming in C and C++ before moving to web development.' },
-      { title: 'My AI projects', text: 'I built Deadline Guardian AI to help decide which tasks to tackle first. In Fairness Audit, I worked on a different kind of decision. How can someone tell when a model makes more mistakes for one group than another?', links: projects.filter(p => p.category.includes('AI')).map(p => [p.title, projectPath(p)]) },
+      ...profileProjects.map(p => ({
+        id: p.slug, title: p.title, text: p.evidence.summary,
+        links: [['Read the case study', projectPath(p)], [p.evidence.label, sourceLink(p)]],
+      })),
       { title: 'Hackathon participation', text: 'I took part in TechSprint, the Build with AI Solution Challenge 2026 and Vibe2Ship. My profile lists the TechSprint participation certificate from Google Developer Groups on Campus.', links: [['Hackathon records', '/achievements/']] },
-      { title: 'Official profiles', text: 'You can explore my code on GitHub or message me on LinkedIn about a project or freelance work.', links: profiles },
+      { id: 'profiles', title: 'Official profiles', text: `I use @${site.handle} on both GitHub and Instagram. For project questions or freelance work, send me a message on LinkedIn.`, links: profiles },
     ],
   },
   {
-    path: '/projects/', label: 'Projects', heading: 'Project library',
+    path: '/projects/', label: 'Projects', heading: 'Project library', modified: '2026-12-22',
     title: 'Web, AI and Game Projects | Lakshya Kumar Singh',
     description: 'Explore Lakshya Kumar Singh’s web projects, from Pushpraj Tripathi’s portfolio to Fairness Audit, Deadline Guardian AI and browser games.',
-    lead: 'I’m ' + site.displayName + '. Here are the problems I chose to work on, how each project works and where to find the code.',
+    lead: `I’m ${site.displayName}, a web developer from ${site.hometown}. I publish code as @${site.handle} on GitHub. These case studies explain the problems I worked on and the design decisions behind each solution.`,
     sections: projects.map(projectSummary),
   },
   {
@@ -134,10 +140,12 @@ export const pages: Page[] = [
     sections: [
       { title: 'The problem', text: project.challenge },
       { title: 'How it works', text: project.solution },
-      { title: 'Architecture', text: project.architecture, links: project.repo
-        ? [['Inspect the implementation on GitHub', repository(project) + '/blob/main/' + project.source]]
+      { title: 'Architecture', text: project.architecture, links: project.repo && !project.evidence
+        ? [['Inspect the implementation on GitHub', sourceLink(project)]]
         : undefined },
-      { title: project.insight, text: project.implementation },
+      { id: 'implementation', title: project.insight, text: project.implementation, links: project.evidence
+        ? [[project.evidence.label, sourceLink(project)]]
+        : undefined },
       { title: 'Privacy and security', text: project.privacy },
       { title: 'What I’d improve next', text: project.next },
     ],
@@ -145,7 +153,7 @@ export const pages: Page[] = [
 ]
 
 export const home: Page = {
-  path: '/', label: 'Home', heading: site.displayName,
+  path: '/', label: 'Home', heading: site.displayName, modified: '2026-12-22',
   title: site.displayName + ' | Web Developer, UI Designer & CSBS Student',
   description: bio, lead: bio, sections: [],
 }

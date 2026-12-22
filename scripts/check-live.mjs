@@ -15,6 +15,13 @@ async function request(url, agent = 'PortfolioLinkCheck/1.0') {
 async function check(url, run) {
   try { await run() } catch (e) { errors.push([url, e.message.slice(0, 200)]) }
 }
+function checkProfile(html) {
+  const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? ''
+  for (const term of [site.displayName, site.alternateName, site.hometown, '@' + site.handle, site.education.college]) {
+    assert.ok(main.includes(term), 'Missing in profile HTML: ' + term)
+  }
+  assert.ok(html.includes(base + '#person'), 'Missing Person identifier')
+}
 if (!externalOnly) {
   for (const [start, target] of [
     ['http://lakshyasingh.dev/', base], ['https://lakshyasingh.dev/', base],
@@ -33,11 +40,13 @@ if (!externalOnly) {
       assert.ok(['www.lakshyasingh.dev', 'lakshyasingh.dev'].includes(new URL(url).host))
     }
   })
-  for (const { url, body } of rendered) await check(url, async () => {
+  for (const { url, head, body } of rendered) await check(url, async () => {
     const { response, body: html } = await request(url)
     assert.equal(response.status, 200)
     assert.ok(html.includes('rel="canonical" href="' + url + '"') && html.includes('<main'))
     assert.ok(html.includes(body.match(/<h1\b[^>]*>.*?<\/h1>/s)[0]), 'Different page heading')
+    const graph = head.match(/<script type="application\/ld\+json">.*?<\/script>/s)[0]
+    assert.ok(html.includes(graph), 'Deployed structured data differs from this build')
     assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex|none/i)
   })
   for (const file of ['robots.txt','sitemap.xml','llms.txt','llms-full.txt']) await check(file, async () => {
@@ -47,10 +56,11 @@ if (!externalOnly) {
   })
   await check('404', async () => assert.equal((await request(base + 'nonexistent-search-check/')).response.status, 404))
   for (const agent of ['Googlebot','bingbot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Perplexity-User','Claude-SearchBot','Claude-User','DuckDuckBot']) {
-    await check(agent, async () => {
-      const { response, body } = await request(base, agent)
+    for (const url of [base, base + 'about/']) await check(agent + ' ' + url, async () => {
+      const { response, body } = await request(url, agent)
       assert.equal(response.status, 200)
-      assert.ok(body.includes('<main') && body.includes('#person'))
+      checkProfile(body)
+      assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex|none|nosnippet/i)
     })
   }
 } else {

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Download, Github } from 'lucide-react'
 import { demoLabel, profileUrls, repository, site } from './data/site'
-import { updated, type Page } from './data/pages'
+import { profileUpdated, updated, type Page } from './data/pages'
 import { Footer } from './components/layout/Footer'
 import { ThemeToggle } from './components/ui/ThemeToggle'
 import { TechStack } from './components/ui/TechStack'
@@ -44,10 +44,13 @@ export function DetailPage({ page }: { page: Page }) {
             </p>
           </>}
           {blog && <p className="dates">Written {date(updated)}</p>}
-          {path === '/about/' && <img className="profile-photo" src="/about-photo.jpg" alt={site.displayName + ' in the mountains'} width="1600" height="934" />}
+          {path === '/about/' && <>
+            <p className="dates">Profile updated {date(profileUpdated)}</p>
+            <img className="profile-photo" src="/about-photo.jpg" alt={site.displayName + ' in the mountains'} width="1600" height="934" />
+          </>}
           {resume && <a className="btn primary mt-6" download href={site.resumeUrl}><Download size={17} /> Download résumé (PDF)</a>}
           {page.sections.map(section => (
-            <section key={section.title}>
+            <section key={section.title} id={section.id}>
               <h2>{section.title}</h2>
               <p>{section.text}</p>
               {section.code && <pre><code>{section.code}</code></pre>}

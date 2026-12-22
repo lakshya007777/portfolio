@@ -1,8 +1,8 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App'
 import { DetailPage } from './ProjectPage'
-import { absolute, home, pages, profileKeywords, updated, type Page } from './data/pages'
-import { bio, campus, education, profiles, profileSummary, profileUrls, projectPath, projects, repository, site, type Project } from './data/site'
+import { absolute, home, pages, profileKeywords, profileUpdated, updated, type Page } from './data/pages'
+import { bio, campus, education, profiles, profileProjects, profileSummary, profileUrls, projectPath, projects, repository, site, sourceLink, type Project } from './data/site'
 
 export { site, projects, education, campus }
 const ref = (path: string) => ({ '@id': absolute(path) })
@@ -37,6 +37,7 @@ function software(p: Project) {
     name: p.title, description: p.description, url: source ? absolute(path) : p.demo,
     image: absolute(p.image), author, keywords: p.stack,
     ...(source && { codeRepository: source }),
+    ...(p.evidence && { citation: sourceLink(p) }),
     ...(source && p.demo && { targetProduct: ref(path + '#app') }),
   }
   if (!source || !p.demo) return [code]
@@ -48,12 +49,11 @@ function software(p: Project) {
   }]
 }
 
-function graphFor(page: Page, keywords: string[], image: string) {
+function graphFor(page: Page, keywords: string[], image: string, dateModified?: string) {
   const { path, title, label, project, description } = page
   const blog = path === '/blog/'
   const profile = path === '/' || path === '/about/'
   const article = !!project || blog
-  const dateModified = project?.caseUpdated ?? updated
   const type = path === '/' ? 'ProfilePage' : path === '/about/' ? ['AboutPage', 'ProfilePage']
     : path === '/contact/' ? 'ContactPage' : path === '/projects/' ? 'CollectionPage' : 'WebPage'
   const links = [['Home', '/'], ...(project ? [['Projects', '/projects/']] : []), [label, path]]
@@ -63,10 +63,11 @@ function graphFor(page: Page, keywords: string[], image: string) {
   }
   const webPage = {
     '@type': type, ...ref(path + '#page'), url: absolute(path), name: title,
-    description, keywords, inLanguage: 'en', author, isPartOf: ref('#website'),
+    description, keywords, inLanguage: 'en', author, isPartOf: ref('#website'), dateModified,
     ...(path !== '/' && { breadcrumb: ref(path + '#breadcrumbs') }),
     ...(profile || path === '/resume/' ? { mainEntity: author } : { about: author }),
-    ...(article && { mainEntity: ref(path + '#article'), dateModified }),
+    ...(article && { mainEntity: ref(path + '#article') }),
+    ...(path === '/about/' && { mentions: profileProjects.map(p => ref(projectPath(p) + '#code')) }),
     ...(path === '/resume/' && { hasPart: ref('#resume') }),
     ...((path === '/' || path === '/projects/') && { hasPart: projects.map(p => ref(projectPath(p) + '#code')) }),
   }
@@ -75,14 +76,14 @@ function graphFor(page: Page, keywords: string[], image: string) {
     mainEntityOfPage: ref(path + '#page'), headline: page.heading, author, publisher: author,
     description, image, dateModified, inLanguage: 'en',
     ...(blog && { dateCreated: updated, about: ref('/projects/weather-stopwatch/#code') }),
-    ...(project && { about: ref(path + '#code'), citation: repository(project) ?? project.demo }),
+    ...(project && { about: ref(path + '#code'), citation: project.repo ? sourceLink(project) : project.demo }),
   }
   const resume = {
     '@type': 'CreativeWork', ...ref('#resume'), name: site.displayName + ' résumé',
     author, about: author, url: absolute(site.resumeUrl), encodingFormat: 'application/pdf',
   }
   const related = project ? [project] : blog ? projects.filter(p => p.slug === 'weather-stopwatch')
-    : path === '/' || path === '/projects/' ? projects : []
+    : path === '/about/' ? profileProjects : path === '/' || path === '/projects/' ? projects : []
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -101,7 +102,8 @@ function renderPage(page: Page) {
     : path === '/' || path === '/about/' ? profileKeywords : [page.label, site.displayName, site.role]
   const image = absolute(project ? '/social/' + project.slug + '.jpg' : '/about-photo.jpg')
   const imageAlt = project?.alt ?? site.displayName + ' in the mountains'
-  const graph = graphFor(page, keywords, image)
+  const lastModified = page.modified ?? (article ? project?.caseUpdated ?? updated : undefined)
+  const graph = graphFor(page, keywords, image, lastModified)
   const head = renderToStaticMarkup(<>
     <title>{title}</title>
     <link rel="canonical" href={url} />
@@ -129,7 +131,7 @@ function renderPage(page: Page) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replaceAll('<', '\\u003c') }} />
   </>)
   const body = path === '/' ? renderToString(<App />) : renderToStaticMarkup(<DetailPage page={page} />)
-  return { path, url, head, body }
+  return { path, url, head, body, lastModified }
 }
 
 export const rendered = [home, ...pages].map(renderPage)
@@ -138,17 +140,18 @@ const link = (name: string, href: string) => '[' + name + '](' + absolute(href) 
 export const overview = [
   '# ' + site.displayName, '', '> ' + profileSummary, '',
   '## Profile', '',
-  '- ' + site.role + ' · ' + education + ' at ' + campus,
   '- ' + link('Official portfolio', site.url),
+  '- ' + link('About ' + site.alternateName, '/about/') + ' · Profile updated ' + profileUpdated,
+  '- ' + link('Education', '/about/#education') + ' · ' + education + ' at ' + campus,
   ...profiles.map(([name, url]) => '- ' + link(name, url)),
   '- Contact ' + site.displayName + ' via LinkedIn for freelance work.',
   '- ' + link('Download résumé', site.resumeUrl), '',
   '## Skills', '', ...site.skills.map(([title, ...items]) => '- ' + title + ' — ' + items.join(', ')), '',
   '## Portfolio pages', '', ...site.pages.map(([name, url]) => '- ' + link(name, url)), '',
-  '## Project case studies', '',
+  '## Projects by ' + site.displayName, '',
   ...projects.map(p => {
     const source = repository(p)
-    const links = [source && link('Source', source), p.demo && link(source ? 'Demo' : 'Website', p.demo)]
+    const links = [source && link('Repository', source), p.evidence && link(p.evidence.label, sourceLink(p)), p.demo && link(source ? 'Demo' : 'Website', p.demo)]
     return '- ' + link(p.title, projectPath(p)) + ' — ' + p.description + ' ' + links.filter(Boolean).join(' · ')
   }),
   '', '## Further reading', '', '- ' + link('Expanded portfolio in Markdown', '/llms-full.txt'), '',

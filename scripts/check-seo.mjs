@@ -30,20 +30,30 @@ for (const bot of ['GPTBot','ClaudeBot','Google-Extended','Applebot-Extended','C
 }
 
 const sitemap = []
+const dates = new Map()
 const xml = new SaxesParser({ xmlns: true })
 const stack = []
-let loc = ''
+let loc = '', lastmod = ''
 xml.on('opentag', tag => {
   assert.equal(tag.uri, 'http://www.sitemaps.org/schemas/sitemap/0.9')
-  assert.equal(tag.local, ['urlset','url','loc'][stack.length])
+  if (stack.length === 2) assert.equal(tag.local, loc ? 'lastmod' : 'loc')
+  else assert.equal(tag.local, ['urlset','url'][stack.length])
   stack.push(tag.local)
 })
 xml.on('text', s => {
   if (stack.at(-1) === 'loc') loc += s
+  else if (stack.at(-1) === 'lastmod') lastmod += s
   else assert.ok(!s.trim())
 })
 xml.on('closetag', () => {
-  if (stack.pop() === 'loc') { sitemap.push(loc); loc = '' }
+  if (stack.pop() !== 'url') return
+  sitemap.push(loc)
+  if (lastmod) {
+    assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/)
+    assert.equal(new Date(lastmod).toISOString().slice(0,10), lastmod)
+    dates.set(loc, lastmod)
+  }
+  loc = lastmod = ''
 })
 xml.write(await read('sitemap.xml')).close()
 assert.deepEqual(sitemap.sort(), rendered.map(p => p.url).sort())
@@ -55,6 +65,13 @@ for (const name of [site.displayName, site.alternateName, '@' + site.handle, ...
   for (const md of [overview, full]) assert.ok(md.includes(name), 'Missing from Markdown: ' + name)
 }
 for (const p of projects) assert.ok(full.includes(p.architecture) && full.includes(p.implementation))
+const examples = projects.filter(p => p.evidence)
+for (const slug of ['deadline-guardian-ai', 'fairness-audit']) assert.ok(examples.some(p => p.slug === slug))
+for (const p of examples) {
+  assert.match(p.evidence.commit, /^[0-9a-f]{40}$/)
+  assert.match(p.evidence.lines, /^L\d+-L\d+$/)
+  assert.ok(full.includes(p.evidence.summary))
+}
 if (key) assert.equal(await read(key + '.txt'), key)
 const pdf = await PDFDocument.load(await readFile(join('dist', site.resumeUrl)))
 assert.equal(pdf.getAuthor(), site.displayName)
@@ -123,7 +140,7 @@ for (const { path, url } of rendered) {
       assert.ok(description.includes(term), path + ' missing ' + term + ' in description')
     }
     const intro = one('p', 'class', path === '/' ? 'about-intro' : 'case-lead')
-    for (const term of [site.displayName, site.alternateName, site.hometown]) {
+    for (const term of [site.displayName, site.alternateName, site.hometown, '@' + site.handle]) {
       assert.ok(content(intro).includes(term), path + ' missing ' + term + ' in visible biography')
     }
   }
@@ -144,6 +161,32 @@ for (const { path, url } of rendered) {
   assert.equal(image.height, Number(meta('og:image:height')))
   const graph = JSON.parse(content(one('script','type','application/ld+json')))
   checkGraph(graph, { url, path, site, title, description, vocab })
+  const graphNode = id => graph['@graph'].find(n => n['@id'] === id)
+  const page = graphNode(url + '#page')
+  assert.equal(page.dateModified, dates.get(url), 'Sitemap and page dates differ at ' + path)
+  if (path === '/about/') assert.equal(attributes(one('time')).datetime, page.dateModified)
+  for (const p of examples) {
+    const study = '/projects/' + p.slug + '/'
+    const source = site.github + '/' + p.repo + '/blob/' + p.evidence.commit + '/' + p.source + '#' + p.evidence.lines
+    const codeId = new URL(study + '#code', base).href
+    if (path === '/about/') {
+      const section = one('section', 'id', p.slug)
+      const hrefs = [...walk(section)].filter(n => n.tagName === 'a').map(n => attributes(n).href)
+      assert.ok(content(section).includes(p.evidence.summary) && hrefs.includes(study) && hrefs.includes(source))
+      assert.ok(page.mentions.some(ref => ref['@id'] === codeId))
+      assert.ok(overview.includes(source) && full.includes(source))
+    }
+    if (path === study) {
+      assert.equal(graphNode(url + '#article').citation, source)
+      one('a', 'href', source)
+    }
+    if (['/', '/about/', '/projects/', study].includes(path)) {
+      const code = graphNode(codeId)
+      assert.equal(code.citation, source)
+      assert.equal(code.codeRepository, site.github + '/' + p.repo)
+      assert.equal(code.author['@id'], base + '#person')
+    }
+  }
   const anchors = nodes.map(n => attributes(n).id).filter(Boolean)
   ids.set(path, new Set(anchors))
   assert.equal(ids.get(path).size, anchors.length, 'Duplicate element ID ' + path)

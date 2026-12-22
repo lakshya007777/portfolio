@@ -37,6 +37,7 @@ The first command makes no requests. The second verifies the key and checks live
 - Keep GPTBot, ClaudeBot, [CCBot](https://commoncrawl.org/ccbot), [Applebot-Extended](https://support.apple.com/en-ie/119829) and [Google-Extended](https://developers.google.com/crawling/docs/google-extended) excluded unless the owner changes policy. The Google token also limits some non-Search Gemini grounding. Googlebot remains allowed for [Google Search and its AI features](https://developers.google.com/search/docs/appearance/ai-features). Review new agent documentation periodically. Robots rules express preferences and cannot prevent every use of public content.
 - Check Vercel logs for 401, 403, 429, unexpected HTML challenges and recent request patterns. Validate origin using the provider's published IP ranges or [Bing verification](https://www.bing.com/webmasters/help/verify-bingbot-2195837f). Limit exceptions to verified sources and public paths. Preserve authentication, rate limits, bot controls and DDoS protection elsewhere. A user-agent string can be imitated.
 - Use [llms.txt](https://www.lakshyasingh.dev/llms.txt) and [llms-full.txt](https://www.lakshyasingh.dev/llms-full.txt) as secondary reading aids. Keep the complete answers, author links and case studies available in the initial HTML. Treat referrals and citations as observations.
+- The [About page](https://www.lakshyasingh.dev/about/) links to code at specific Git commits for [Fairness Audit](https://www.lakshyasingh.dev/about/#fairness-audit) and [Deadline Guardian AI](https://www.lakshyasingh.dev/about/#deadline-guardian-ai). When a behavior changes, check the implementation and update the summary, commit, line range and case study together in [site.ts](src/data/site.ts). Update the editorial dates only for pages whose content changed. The build uses these dates for structured data and the sitemap.
 
 ## 5. Strengthen the public evidence
 
@@ -58,11 +59,16 @@ Run before a significant release, after recrawling and monthly. Use a fresh conv
 6. Review lakshyasingh.dev.
 7. Find Lakshya Singh’s GitHub and LinkedIn profiles.
 8. Tell me about Fairness Audit by Lakshya Kumar Singh.
+9. Lakshya Singh
+10. Lakshya Singh Bihar
+11. Which projects did Lakshya Singh from Bihar build, and where is the source code?
+
+For queries 9–11, distinguish Madhubani, Bihar (hometown) from Kolkata (college). A short name alone can have several valid matches. Record a missing result separately from a biography that mixes people. For project answers, check whether the cited code supports the statement. For example, Deadline Guardian AI orders unfinished tasks by deadline, and Fairness Audit reports the highest severity alongside the average score.
 
 For each result, inspect the cited URL and compare the handle, home, college and project repository. Record the difference between a sole match and a candidate alongside namesakes. The portfolio identifies its author. It does not establish the legal domain registrant. Log any incorrect cross-association without repeating unverified biographical claims publicly.
 
 | UTC date | Platform, mode and locale | Query | Correct person | Official link | Accurate facts | Other person mixed in | Projects found | Evidence or access limit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | Service and setup | 1–8 | Yes / partial / no / unknown | Exact URL or none | Details | Yes / no / unclear | Titles | Result or blocker |
+| YYYY-MM-DD | Service and setup | 1–11 | Yes / partial / no / unknown | Exact URL or none | Details | Yes / no / unclear | Titles | Result or blocker |
 
 Compare against the [initial observations](SEO_AUDIT.md). For a wrong match, improve the most relevant profile or project source first and record the change. Leave unavailable results unscored. No ranking, indexing date or AI citation is guaranteed.

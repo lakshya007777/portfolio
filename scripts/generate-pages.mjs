@@ -30,7 +30,10 @@ for (const { path, head, body } of rendered) {
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...rendered.map(page => '  <url><loc>' + page.url + '</loc></url>'),
+  ...rendered.map(({ url, lastModified }) => {
+    const date = lastModified ? '<lastmod>' + lastModified + '</lastmod>' : ''
+    return '  <url><loc>' + url + '</loc>' + date + '</url>'
+  }),
   '</urlset>', '',
 ]
 await writeFile('dist/sitemap.xml', sitemap.join('\n'))

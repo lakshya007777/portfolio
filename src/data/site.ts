@@ -1,4 +1,6 @@
 export type Category = 'Web' | 'Apps' | 'Games' | 'AI'
+type Evidence = { commit: string; lines: string; label: string; summary: string }
+type RepositoryProject = { repo: string; source: string; created: string; demo?: string; evidence?: Evidence }
 export type Project = {
   slug: string
   title: string
@@ -17,8 +19,8 @@ export type Project = {
   insight: string
   implementation: string
 } & (
-  | { repo: string; source: string; created: string; demo?: string }
-  | { repo?: never; source?: never; created?: never; demo: string }
+  | RepositoryProject
+  | { repo?: never; source?: never; created?: never; demo: string; evidence?: never }
 )
 
 const hometown = { city: 'Madhubani', state: 'Bihar' }
@@ -83,9 +85,14 @@ export const professionalProfiles = [
 ]
 export const profiles = [...professionalProfiles, ['Instagram · @' + site.handle, site.instagram]]
 export const profileUrls = profiles.map(([, url]) => url)
-export const profileSummary = `${site.displayName} is a web developer and UI designer from ${site.hometown}. He goes by ${site.alternateName} on LinkedIn and @${site.handle} on GitHub and Instagram. His projects include Fairness Audit and Deadline Guardian AI.`
+export const profileSummary = `${site.displayName}, known as ${site.alternateName} on LinkedIn, is a web developer and UI designer from ${site.hometown}. He’s a ${year}-year ${course} student at ${college} in ${city}. He publishes code as @${site.handle} on GitHub, including Fairness Audit and Deadline Guardian AI.`
 export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
 export const repository = (project: Project) => project.repo ? site.github + '/' + project.repo : undefined
+export function sourceLink(project: RepositoryProject) {
+  const revision = project.evidence?.commit ?? 'main'
+  const fragment = project.evidence ? '#' + project.evidence.lines : ''
+  return `${site.github}/${project.repo}/blob/${revision}/${project.source}${fragment}`
+}
 export const demoLabel = (project: Project) => project.repo ? 'Live demo' : 'Visit website'
 
 export const projects: Project[] = [
@@ -98,6 +105,13 @@ export const projects: Project[] = [
     height: 685,
     created: '2026-06-29',
     source: 'index.html',
+    caseUpdated: '2026-12-22',
+    evidence: {
+      commit: '7756bbc8f540dc32af2ea0d1107615d2fddee1ec',
+      lines: 'L841-L848',
+      label: 'Dashboard logic on GitHub',
+      summary: 'I built Deadline Guardian AI to plan assignments around other tasks. The React dashboard shows the five unfinished tasks due soonest. A student can then use priority and estimated effort to decide where to start.',
+    },
     architecture: 'A React reducer handles changes to tasks and subtasks. The board and the dashboard read the same task list. The board groups tasks by status, while the dashboard derives a shorter list of upcoming work.',
     privacy: 'Use sample tasks in the demo. The prototype can store an API key in browser storage and send task details to an external AI service. Avoid entering credentials or private coursework.',
     next: 'Move AI requests behind a server endpoint and keep credentials out of the browser. Then test how the list handles tasks due at the same time.',
@@ -108,7 +122,7 @@ export const projects: Project[] = [
     challenge: 'A deadline tells you when work is due. It leaves you to figure out how to fit a long assignment around smaller tasks.',
     solution: 'The dashboard puts time remaining, priority and effort estimates together. You can split an assignment into subtasks and track progress as you go.',
     insight: 'Why show only five upcoming tasks?',
-    implementation: 'I filter out completed tasks before sorting the rest by deadline. The dashboard then shows the first five. When you finish a task, the next one moves into view. Keeping priority and effort visible alongside that list helps you spot a large project that needs an early start even when a quick errand is due first.',
+    implementation: 'In Deadline Guardian AI, I filter out completed tasks, sort the rest by deadline and take the first five. Try adding six tasks with different deadlines. Mark the earliest one as done and the sixth moves into view. Changing priority alone leaves the order unchanged. This makes it easy to check what is due next even when you choose to start a bigger assignment first.',
   },
   {
     slug: 'fairness-audit',
@@ -119,6 +133,13 @@ export const projects: Project[] = [
     height: 670,
     created: '2026-04-28',
     source: 'backend/app/api/routes.py',
+    caseUpdated: '2026-12-22',
+    evidence: {
+      commit: '93543706eb6ff949a5314ed6dcffedcba1af04c8',
+      lines: 'L97-L141',
+      label: 'Analysis logic on GitHub',
+      summary: 'I built Fairness Audit to investigate how a model’s predictions differ across groups. The Python API reports both an average fairness score and the highest severity it found, so a single warning stays visible even when the average looks good.',
+    },
     architecture: 'A Next.js interface calls a Python API built with FastAPI. Separate routes load data, run the analysis, explain predictions and generate reports. This lets someone inspect a disparity before deciding whether to look at individual features or export the findings.',
     privacy: 'Start with a sample dataset. An uploaded table can contain identifiers or sensitive group labels. Remove unnecessary columns, check permission to use the data and review the report before sharing it.',
     next: 'Show the number of records behind each comparison and flag small groups alongside their results. A large difference based on a handful of rows deserves a closer look.',
@@ -127,8 +148,8 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'Next.js', 'Machine learning'],
     challenge: 'An accurate model can still make more mistakes for one group than another. A single score can hide that difference.',
     solution: 'The audit compares fairness metrics across groups and visualizes disparities. Teams can export the results for closer review.',
-    insight: 'What can an overall accuracy score hide?',
-    implementation: 'Imagine a model that gets 90 out of 100 decisions right. All ten errors could affect the same group. I built a FastAPI workflow that accepts an uploaded dataset or a sample, computes metrics by group and exposes a separate explanation step. The comparison gives a reviewer a specific pattern to investigate before drawing conclusions.',
+    insight: 'Why show severity alongside an average?',
+    implementation: 'Suppose two fairness checks score 90 and 50. Fairness Audit reports an average of 70. If either check flags a high severity issue, the overall severity stays high. I kept those calculations separate so a reviewer can spot a problem that the average alone could hide.',
   },
   {
     slug: 'bumble-bees',
@@ -212,6 +233,8 @@ export const projects: Project[] = [
     implementation: 'Applying opacity to the entire hero would also fade its text. I positioned a translucent black layer over the background image and placed the navigation and copy above it. This keeps the white lettering and red controls clear. The project is a frontend exercise and has no affiliation with Netflix.',
   },
 ]
+
+export const profileProjects = projects.filter((p): p is Project & { evidence: Evidence } => !!p.evidence)
 
 export const achievements = [
   [projects.length, 'Case studies'],

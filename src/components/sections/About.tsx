@@ -13,7 +13,7 @@ export function About() {
         <p className="about-intro">
           {site.displayName}, known as <a href={site.linkedin} rel="me noreferrer" target="_blank">{site.alternateName}</a> on LinkedIn, is a web developer and UI designer from {site.hometown}.
           He’s a {year}-year {degree} student in {program} ({abbreviation}) at {college} in {area}, {city}.
-          He designs interfaces in Figma and builds web apps with React and TypeScript.
+          He designs interfaces in Figma, builds web apps with React and TypeScript, and shares his code on GitHub as <a href={site.github} rel="me noreferrer" target="_blank">@{site.handle}</a>.
           His projects include <a href="/projects/fairness-audit/">Fairness Audit</a>, a Python tool for comparing model predictions across demographic groups,
           and <a href="/projects/deadline-guardian-ai/">Deadline Guardian AI</a>, a task planner for students.
         </p>
