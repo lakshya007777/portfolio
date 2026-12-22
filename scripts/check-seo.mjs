@@ -125,7 +125,21 @@ for (const { path, url } of rendered) {
   }
   if (meta('og:type') === 'article') {
     assert.equal(attributes(one('link','rel','author')).href, base + 'about/')
-    assert.equal(attributes(one('a','rel','author')).href, '/about/')
+    const author = one('a','rel','author')
+    assert.equal(attributes(author).href, '/about/')
+    assert.equal(content(author), site.displayName)
+    const byline = one('p', 'class', 'byline')
+    const profile = [...walk(byline)].find(n => n.tagName === 'a' && attributes(n).rel === 'me')
+    assert.ok(profile, 'Missing byline profile on ' + path)
+    assert.equal(attributes(profile).href, site.github)
+    assert.equal(content(profile), '@' + site.handle)
+  }
+  if (['/', '/about/', '/resume/'].includes(path)) one('a', 'href', site.education.programUrl)
+  if (path === '/about/') {
+    const intro = content(one('p', 'class', 'case-lead'))
+    for (const fact of [site.displayName, site.alternateName, site.hometown, site.education.college, site.education.city, '@' + site.handle]) {
+      assert.ok(intro.includes(fact), 'About introduction is missing ' + fact)
+    }
   }
   assert.equal(meta('author'), site.displayName)
   assert.match(meta('robots'), /^index, follow/)

@@ -42,6 +42,8 @@ export const site = {
     program: 'Computer Science and Business Systems',
     abbreviation: 'CSBS',
     college: 'Techno Main Salt Lake',
+    collegeUrl: 'https://www.ticollege.ac.in/tmsl/',
+    programUrl: 'https://www.ticollege.ac.in/cs-business-system.php',
     area: 'Salt Lake Sector V',
     city: 'Kolkata',
   },
@@ -81,6 +83,7 @@ const { year, degree, program, abbreviation, college, area, city } = site.educat
 export const course = `${degree} ${abbreviation}`
 export const education = `${degree} in ${program} (${abbreviation}), ${year} year`
 export const campus = `${college}, ${area}, ${city}`
+export const educationLink = [`${college} · ${abbreviation} program`, site.education.programUrl]
 export const educationIntro = `I’m in my ${year} year of a ${degree} in ${program} (${abbreviation}) at ${college}. My campus is in ${area}, ${city}.`
 export const bio = `${site.alternateName} (${site.displayName}) is a web developer and UI designer from ${site.hometown}. He’s a ${year}-year ${course} student at ${college}, ${city}.`
 export const professionalProfiles = [
@@ -89,7 +92,7 @@ export const professionalProfiles = [
 ]
 export const profiles = [...professionalProfiles, ['Instagram · @' + site.handle, site.instagram]]
 export const profileUrls = profiles.map(([, url]) => url)
-export const profileSummary = `${bio} He built Fairness Audit and Deadline Guardian AI and publishes his code as @${site.handle} on GitHub.`
+export const profileSummary = `${bio} He publishes Fairness Audit and Deadline Guardian AI on GitHub as @${site.handle}.`
 export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
 export const repository = (project: Project) => project.repo ? site.github + '/' + project.repo : undefined
 export function sourceLink(project: RepositoryProject) {

@@ -12,14 +12,14 @@ const person = {
   name: site.displayName, alternateName: [site.alternateName, site.handle],
   givenName: site.givenName, additionalName: site.additionalName, familyName: site.familyName,
   disambiguatingDescription: profileSummary,
-  description: bio, url: site.url, jobTitle: site.role,
+  description: bio, url: absolute('/about/'), jobTitle: site.role,
   image: absolute('/portrait.webp'),
   homeLocation: {
     '@type': 'Place', name: site.hometown,
     address: { '@type': 'PostalAddress', addressLocality: site.home.city, addressRegion: site.home.state, addressCountry: 'IN' },
   },
   affiliation: {
-    '@type': 'CollegeOrUniversity', name: site.education.college,
+    '@type': 'CollegeOrUniversity', name: site.education.college, url: site.education.collegeUrl,
     address: { '@type': 'PostalAddress', streetAddress: site.education.area, addressLocality: site.education.city, addressRegion: 'West Bengal', addressCountry: 'IN' },
   },
   knowsAbout: [...site.skills.flatMap(group => group.slice(1)), site.education.program, '2D game development'],
@@ -109,7 +109,7 @@ function renderPage(page: Page) {
   const head = renderToStaticMarkup(<>
     <title>{title}</title>
     <link rel="canonical" href={url} />
-    {article && <link rel="author" href={absolute('/about/')} />}
+    {article && <link rel="author" href={person.url} />}
     {(path === '/' || path === '/about/') && profileUrls.map(href => <link key={href} rel="me" href={href} />)}
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords.join(', ')} />
@@ -140,13 +140,14 @@ function renderPage(page: Page) {
 export const rendered = [home, ...pages].map(renderPage)
 
 const link = (name: string, href: string) => '[' + name + '](' + absolute(href) + ')'
+const byline = 'By ' + link(site.displayName, person.url) + ' · ' + link('@' + site.handle, site.github)
 export const overview = [
   '# ' + website.name, '', '> ' + profileSummary, '',
   '## Profile', '',
   '- ' + link(website.name + '’s portfolio', site.url),
   '- ' + link('About ' + site.alternateName, '/about/') + ' · Profile updated ' + profileUpdated,
   '- ' + link('How I built lakshyasingh.dev', '/about/#portfolio') + ' · ' + link('Portfolio source', site.github + '/portfolio'),
-  '- ' + link('Education', '/about/#education') + ' · ' + education + ' at ' + campus,
+  '- ' + link('Education', '/about/#education') + ' · ' + link(education, site.education.programUrl) + ' at ' + campus,
   ...profiles.map(([name, url]) => '- ' + link(name, url)),
   '- Contact ' + site.displayName + ' via LinkedIn for freelance work.',
   '- ' + link('Download résumé', site.resumeUrl), '',
@@ -164,10 +165,10 @@ export const full = [
   overview,
   ...pages.map(page => [
     '## ' + link(page.heading, page.path), '', page.lead, '',
-    ...(page.project ? ['By ' + site.displayName + ' · ' + page.project.stack.join(', '),
+    ...(page.project ? [byline + ' · ' + page.project.stack.join(', '),
       (page.project.created ? 'Repository created ' + page.project.created + ' · ' : '') +
       'Case study updated ' + (page.project.caseUpdated ?? updated), ''] : []),
-    ...(page.path === '/blog/' ? ['By ' + site.displayName + ' · Written ' + updated, ''] : []),
+    ...(page.path === '/blog/' ? [byline + ' · Written ' + updated, ''] : []),
     ...page.sections.flatMap(s => [
       '### ' + s.title, '', s.text, '',
       ...(s.code ? ['```js', s.code, '```', ''] : []),

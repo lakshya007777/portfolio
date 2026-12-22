@@ -29,6 +29,7 @@ export function DetailPage({ page }: { page: Page }) {
         <article>
           {(project || blog) && <p className="byline">
             {project ? 'Project' : 'Engineering notes'} by <a href="/about/" rel="author">{site.displayName}</a>
+            {' · '}<a href={site.github} rel="me">@{site.handle}</a>
           </p>}
           <h1>{page.heading}<span>.</span></h1>
           <p className="case-lead">{page.lead}</p>

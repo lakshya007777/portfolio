@@ -18,6 +18,12 @@ test('streaks cross year boundaries and ignore future dates', () => {
   assert.equal(result.best.date, '2025-01-03')
 })
 
+test('a streak stays active until the first missed day has ended', () => {
+  const days = [day('2025-12-31', 1), day('2026-01-01', 3)]
+  assert.equal(summarizeActivity(days, '2026-01-02').current, 2)
+  assert.equal(summarizeActivity(days, '2026-01-03').current, 0)
+})
+
 test('missing days break streaks and a zero baseline has no percentage', () => {
   const result = summarizeActivity([
     day('2024-02-14', 2), day('2024-02-16', 1), day('2024-02-17', 1),

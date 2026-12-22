@@ -1,4 +1,4 @@
-import { bio, campus, course, demoLabel, education, educationIntro, professionalProfiles, profileProjects, profiles, projectPath, projects, repository, site, sourceLink, type Project } from './site'
+import { bio, campus, course, demoLabel, education, educationIntro, educationLink, professionalProfiles, profileProjects, profiles, projectPath, projects, repository, site, sourceLink, type Project } from './site'
 
 export const absolute = (path: string) => new URL(path, site.url).href
 export const updated = '2026-12-21'
@@ -46,19 +46,24 @@ export const pages: Page[] = [
     path: '/about/', label: 'About', heading: 'About ' + site.alternateName, modified: profileUpdated,
     title: `${site.alternateName} | Web Developer from ${site.hometown}`,
     description: `${site.alternateName} (${site.displayName}) is a web developer from ${site.hometown}. He built Fairness Audit and Deadline Guardian AI. Find his code on GitHub.`,
-    lead: `I’m ${site.displayName}, a web developer and UI designer from ${site.hometown}. I go by ${site.alternateName} on LinkedIn and publish my code as @${site.handle} on GitHub.`,
+    lead: `I’m ${site.displayName}, a web developer and UI designer from ${site.hometown}. I study at ${site.education.college} in ${site.education.city}. I go by ${site.alternateName} on LinkedIn and share my code as @${site.handle} on GitHub.`,
     sections: [
-      { id: 'education', title: 'Where I study', text: educationIntro + ' I started programming in C and C++ before moving to web development.' },
+      { id: 'education', title: 'Where I study', text: educationIntro + ' I started programming in C and C++ before moving to web development.', links: [educationLink] },
       { title: 'What I build', text: 'I design interfaces in Figma and build web apps with React and TypeScript. I also make 2D games in JavaScript. I like projects that start with a question I can test, like whether my aim actually improves after a week of practice.', links: [['Explore my skills', '/skills/'], ['How I built Bumble bEEs', '/projects/bumble-bees/']] },
       ...profileProjects.map(p => ({
         id: p.slug, title: p.title, text: p.evidence.summary,
         links: [['Read the case study', projectPath(p)], [p.evidence.label, sourceLink(p)]],
       })),
-      { title: 'Hackathon participation', text: 'I took part in TechSprint, the Build with AI Solution Challenge 2026 and Vibe2Ship. My profile lists the TechSprint participation certificate from Google Developer Groups on Campus.', links: [['Hackathon records', '/achievements/']] },
+      { title: 'Hackathon participation', text: 'I worked on Fairness Audit for the Build with AI Solution Challenge 2026. I also took part in TechSprint and Vibe2Ship.', links: [['My LinkedIn recap', site.participationPost], ['Hackathon records', '/achievements/']] },
       {
         id: 'portfolio', title: 'How I built lakshyasingh.dev',
         text: 'I wanted people to be able to read a case study even if the JavaScript never loads. I built this portfolio in React and TypeScript and generate the HTML for each project before deployment. Try turning off JavaScript and opening a project from the homepage. The filters disappear, but the project links and the full write-ups still work.',
         links: [['Browse my projects', '/#works'], ['Page generator on GitHub', site.github + '/portfolio/blob/main/scripts/generate-pages.mjs']],
+      },
+      {
+        id: 'github-calendar', title: 'How my GitHub calendar counts a streak',
+        text: 'I use Kolkata time for my contribution calendar so everyone sees the same streak. One test starts with contributions on 31 December and 1 January. The streak stays at two days throughout 2 January while I still have time to contribute. If I miss that day, it drops to zero on 3 January.',
+        links: [['My GitHub calendar', '/#github'], ['Calendar code', site.github + '/portfolio/blob/main/src/data/contributions.ts'], ['Test cases', site.github + '/portfolio/blob/main/tests/contributions.test.mjs']],
       },
       { id: 'profiles', title: 'Official profiles', text: `I use @${site.handle} on both GitHub and Instagram. For project questions or freelance work, send me a message on LinkedIn.`, links: profiles },
     ],
@@ -131,7 +136,7 @@ export const pages: Page[] = [
     description: 'Read or download Lakshya Kumar Singh’s résumé with education at Techno Main Salt Lake, technical skills, project examples and professional profiles.',
     lead: site.role + ' from ' + site.hometown + '. I build web apps, interactive tools and browser games.',
     sections: [
-      { title: 'Education', text: education + '. ' + campus + '.' },
+      { title: 'Education', text: education + '. ' + campus + '.', links: [educationLink] },
       ...site.skills.map(([title,...items]) => ({ title, text: items.join(' · ') })),
       ...projects.slice(0,3).map(p => ({ title: p.title, text: p.description, links: [['Read the case study', projectPath(p)]] })),
       { title: 'Contact', text: 'For freelance work, contact me on LinkedIn.', links: professionalProfiles },
