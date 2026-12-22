@@ -55,6 +55,11 @@ export const pages: Page[] = [
         links: [['Read the case study', projectPath(p)], [p.evidence.label, sourceLink(p)]],
       })),
       { title: 'Hackathon participation', text: 'I took part in TechSprint, the Build with AI Solution Challenge 2026 and Vibe2Ship. My profile lists the TechSprint participation certificate from Google Developer Groups on Campus.', links: [['Hackathon records', '/achievements/']] },
+      {
+        id: 'portfolio', title: 'How I built lakshyasingh.dev',
+        text: 'I wanted people to be able to read a case study even if the JavaScript never loads. I built this portfolio in React and TypeScript and generate the HTML for each project before deployment. Try turning off JavaScript and opening a project from the homepage. The filters disappear, but the project links and the full write-ups still work.',
+        links: [['Browse my projects', '/#works'], ['Page generator on GitHub', site.github + '/portfolio/blob/main/scripts/generate-pages.mjs']],
+      },
       { id: 'profiles', title: 'Official profiles', text: `I use @${site.handle} on both GitHub and Instagram. For project questions or freelance work, send me a message on LinkedIn.`, links: profiles },
     ],
   },
@@ -153,8 +158,8 @@ export const pages: Page[] = [
 ]
 
 export const home: Page = {
-  path: '/', label: 'Home', heading: site.displayName, modified: '2026-12-22',
-  title: site.displayName + ' | Web Developer, UI Designer & CSBS Student',
+  path: '/', label: 'Home', heading: site.alternateName, modified: '2026-12-22',
+  title: site.alternateName + ' | Web Developer & UI Designer',
   description: bio, lead: bio, sections: [],
 }
 export const profileKeywords = [site.displayName, site.alternateName, 'web developer', 'UI designer',

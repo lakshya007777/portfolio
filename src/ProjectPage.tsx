@@ -19,7 +19,7 @@ export function DetailPage({ page }: { page: Page }) {
       <a href="#main" className="skip">Skip to content</a>
       <header className="wrap mast-inner detail-header" id="top">
         <nav aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href="/" aria-label={site.alternateName + ' home'}>{site.alternateName}</a>
           {project && <a href="/projects/">Projects</a>}
           <span aria-current="page">{page.label}</span>
         </nav>

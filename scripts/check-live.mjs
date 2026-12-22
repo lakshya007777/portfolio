@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { rendered, site } from '../dist-ssr/prerender.js'
+import { config } from './config.mjs'
 
 const externalOnly = process.argv.includes('--external')
 const base = site.url
@@ -49,7 +50,7 @@ if (!externalOnly) {
     assert.ok(html.includes(graph), 'Deployed structured data differs from this build')
     assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex|none/i)
   })
-  for (const file of ['robots.txt','sitemap.xml','llms.txt','llms-full.txt']) await check(file, async () => {
+  for (const file of ['robots.txt','sitemap.xml','llms.txt','llms-full.txt',config().key + '.txt']) await check(file, async () => {
     const { response, body } = await request(base + file)
     assert.equal(response.status, 200)
     assert.equal(body.replaceAll('\r','').trim(), (await readFile(join('dist', file), 'utf8')).replaceAll('\r','').trim())

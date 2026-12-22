@@ -25,10 +25,14 @@ export type Project = {
 
 const hometown = { city: 'Madhubani', state: 'Bihar' }
 const handle = 'lakshya007777'
+const givenName = 'Lakshya'
+const additionalName = 'Kumar'
+const familyName = 'Singh'
 export const site = {
   url: 'https://www.lakshyasingh.dev/',
-  displayName: 'Lakshya Kumar Singh',
-  alternateName: 'Lakshya Singh',
+  givenName, additionalName, familyName,
+  displayName: [givenName, additionalName, familyName].join(' '),
+  alternateName: [givenName, familyName].join(' '),
   role: 'Web Developer and UI Designer',
   hometown: hometown.city + ', ' + hometown.state,
   home: hometown,
@@ -78,14 +82,14 @@ export const course = `${degree} ${abbreviation}`
 export const education = `${degree} in ${program} (${abbreviation}), ${year} year`
 export const campus = `${college}, ${area}, ${city}`
 export const educationIntro = `I’m in my ${year} year of a ${degree} in ${program} (${abbreviation}) at ${college}. My campus is in ${area}, ${city}.`
-export const bio = `${site.displayName}, also known as ${site.alternateName}, is a web developer from ${site.hometown} and a ${year}-year ${course} student at ${college}, ${city}.`
+export const bio = `${site.alternateName} (${site.displayName}) is a web developer and UI designer from ${site.hometown}. He’s a ${year}-year ${course} student at ${college}, ${city}.`
 export const professionalProfiles = [
   ['GitHub · @' + site.handle, site.github],
   ['LinkedIn · ' + site.alternateName, site.linkedin],
 ]
 export const profiles = [...professionalProfiles, ['Instagram · @' + site.handle, site.instagram]]
 export const profileUrls = profiles.map(([, url]) => url)
-export const profileSummary = `${site.displayName}, known as ${site.alternateName} on LinkedIn, is a web developer and UI designer from ${site.hometown}. He’s a ${year}-year ${course} student at ${college} in ${city}. He publishes code as @${site.handle} on GitHub, including Fairness Audit and Deadline Guardian AI.`
+export const profileSummary = `${bio} He built Fairness Audit and Deadline Guardian AI and publishes his code as @${site.handle} on GitHub.`
 export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
 export const repository = (project: Project) => project.repo ? site.github + '/' + project.repo : undefined
 export function sourceLink(project: RepositoryProject) {

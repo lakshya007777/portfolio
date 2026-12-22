@@ -59,6 +59,7 @@ xml.write(await read('sitemap.xml')).close()
 assert.deepEqual(sitemap.sort(), rendered.map(p => p.url).sort())
 const overview = await read('llms.txt')
 const full = await read('llms-full.txt')
+assert.ok(overview.startsWith('# ' + site.alternateName + '\n'))
 for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) crawlable(base + file)
 const profileUrls = [site.github, site.linkedin, site.instagram]
 for (const name of [site.displayName, site.alternateName, '@' + site.handle, ...profileUrls, site.hometown, site.education.college, site.education.program, ...sitemap]) {
@@ -72,7 +73,8 @@ for (const p of examples) {
   assert.match(p.evidence.lines, /^L\d+-L\d+$/)
   assert.ok(full.includes(p.evidence.summary))
 }
-if (key) assert.equal(await read(key + '.txt'), key)
+assert.equal(await read(key + '.txt'), key)
+crawlable(base + key + '.txt')
 const pdf = await PDFDocument.load(await readFile(join('dist', site.resumeUrl)))
 assert.equal(pdf.getAuthor(), site.displayName)
 assert.equal(pdf.getPageCount(), 1)
@@ -114,6 +116,17 @@ for (const { path, url } of rendered) {
   one('link','rel','apple-touch-icon')
   assert.equal(attributes(one('link','rel','canonical')).href, url)
   assert.equal(meta('og:url'), url)
+  assert.equal(meta('og:site_name'), site.alternateName)
+  if (path !== '/') {
+    const trail = one('nav', 'aria-label', 'Breadcrumb')
+    const first = [...walk(trail)].find(n => n.tagName === 'a')
+    assert.equal(attributes(first).href, '/')
+    assert.equal(content(first), site.alternateName)
+  }
+  if (meta('og:type') === 'article') {
+    assert.equal(attributes(one('link','rel','author')).href, base + 'about/')
+    assert.equal(attributes(one('a','rel','author')).href, '/about/')
+  }
   assert.equal(meta('author'), site.displayName)
   assert.match(meta('robots'), /^index, follow/)
   assert.doesNotMatch(meta('robots'), /noindex|none|nosnippet|nofollow/i)
@@ -133,10 +146,10 @@ for (const { path, url } of rendered) {
   const title = content(one('title'))
   const description = meta('description')
   if (path === '/' || path === '/about/') {
-    const primaryName = path === '/' ? site.displayName : site.alternateName
-    assert.ok(title.includes(primaryName) && content(one('h1')).includes(primaryName), path + ' missing profile name')
+    assert.ok(title.startsWith(site.alternateName + ' | '), path + ' missing public name in title')
+    assert.ok(content(one('h1')).includes(site.alternateName), path + ' missing public name in heading')
     if (path === '/about/') assert.ok(title.includes(site.hometown), 'Missing hometown in About title')
-    for (const term of [site.alternateName, site.hometown]) {
+    for (const term of [site.displayName, site.alternateName, site.hometown]) {
       assert.ok(description.includes(term), path + ' missing ' + term + ' in description')
     }
     const intro = one('p', 'class', path === '/' ? 'about-intro' : 'case-lead')

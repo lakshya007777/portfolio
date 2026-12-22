@@ -2,7 +2,7 @@
 
 **Primary URL** [www.lakshyasingh.dev](https://www.lakshyasingh.dev/) · **Entity** `https://www.lakshyasingh.dev/#person`
 
-Lakshya Kumar Singh is a web developer and UI designer from Madhubani, Bihar. He studies B.Tech Computer Science and Business Systems at Techno Main Salt Lake in Salt Lake Sector V, Kolkata. He uses @lakshya007777 on [GitHub](https://github.com/lakshya007777) and [Instagram](https://www.instagram.com/lakshya007777/). His [LinkedIn profile](https://www.linkedin.com/in/lakshya-singh-3509a4381) uses Lakshya Singh. Check the domain, handle and projects together when distinguishing namesakes.
+Lakshya Singh is the name on the homepage and [LinkedIn profile](https://www.linkedin.com/in/lakshya-singh-3509a4381). Lakshya Kumar Singh is his full name on the résumé and project bylines. Both refer to one developer from Madhubani, Bihar, studying Computer Science and Business Systems at Techno Main Salt Lake in Kolkata. Check the domain, projects and @lakshya007777 handle on [GitHub](https://github.com/lakshya007777) and [Instagram](https://www.instagram.com/lakshya007777/) together when distinguishing namesakes.
 
 ## 1. Verify the release
 
@@ -20,13 +20,13 @@ Lakshya Kumar Singh is a web developer and UI designer from Madhubani, Bihar. He
 
 ## 3. Notify IndexNow after meaningful releases
 
-Follow the [IndexNow protocol](https://www.indexnow.org/documentation). Set `INDEXNOW_KEY` to a dedicated 8–128 character public verification key using letters, digits and hyphens. The build publishes the matching UTF-8 text file at the root. Use the same key in the authorized post-deployment environment. Never use another credential as this public key.
+The [build configuration](scripts/config.mjs) includes a dedicated public [IndexNow](https://www.indexnow.org/documentation) verification value for www.lakshyasingh.dev. The build publishes its matching UTF-8 file at the root. To rotate the value, set `INDEXNOW_KEY` in both the build and submission environments and redeploy before submitting. Never reuse an account credential. The build itself sends no notifications.
 
 Select added, materially edited or removed canonical paths in the release. After publication, preview the exact list, then send once from the approved release environment.
 
 ```sh
-npm run indexnow -- /about/ /projects/fairness-audit/
-npm run indexnow -- --send /about/ /projects/fairness-audit/
+npm run indexnow -- / /about/
+npm run indexnow -- --send / /about/
 ```
 
 The first command makes no requests. The second verifies the key and checks live HTML for existing pages or 404/410 for removed ones. Include a removed path explicitly. For moves, publish a permanent redirect and submit the new destination. A 200/202 acknowledges receipt. Do not notify on every preview, unchanged rebuild or page view.
@@ -64,6 +64,8 @@ Run before a significant release, after recrawling and monthly. Use a fresh conv
 11. Which projects did Lakshya Singh from Bihar build, and where is the source code?
 
 For queries 9–11, distinguish Madhubani, Bihar (hometown) from Kolkata (college). A short name alone can have several valid matches. Record a missing result separately from a biography that mixes people. For project answers, check whether the cited code supports the statement. For example, Deadline Guardian AI orders unfinished tasks by deadline, and Fairness Audit reports the highest severity alongside the average score.
+
+Before the homepage name change on 22 December 2026, a Google Search check in India found no portfolio link in the first five pages for “lakshya singh”. For “lakshya singh bihar”, the About page appeared on page one in both personalized and non-personalized results. Neither visible AI Overview cited the portfolio. These are individual observations. After Google recrawls, compare impressions, clicks and position for the exact queries in Search Console, including “lakshya kumar singh”. Keep AI citations separate from ordinary results.
 
 For each result, inspect the cited URL and compare the handle, home, college and project repository. Record the difference between a sole match and a candidate alongside namesakes. The portfolio identifies its author. It does not establish the legal domain registrant. Log any incorrect cross-association without repeating unverified biographical claims publicly.
 

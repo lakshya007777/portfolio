@@ -45,6 +45,8 @@ export function checkGraph(graph, { url, path, site, title, description, vocab }
   assert.equal(entries.filter(n => types(n).includes('Person')).length, 1)
   assert.equal(person['@type'], 'Person')
   assert.equal(person.name, site.displayName)
+  assert.equal([person.givenName, person.additionalName, person.familyName].join(' '), person.name)
+  assert.equal([person.givenName, person.familyName].join(' '), site.alternateName)
   assert.deepEqual(list(person.alternateName), [site.alternateName, site.handle])
   assert.ok(person.disambiguatingDescription.includes('@' + site.handle))
   assert.equal(person.homeLocation.name, site.hometown)
@@ -54,6 +56,10 @@ export function checkGraph(graph, { url, path, site, title, description, vocab }
   assert.equal(page.name, title)
   assert.equal(page.description, description)
   assert.equal(page.isPartOf['@id'], site.url + '#website')
+  const website = nodes.get(page.isPartOf['@id'])
+  assert.equal(website.name, site.alternateName)
+  assert.ok(list(website.alternateName).includes(site.displayName))
+  assert.equal(website.publisher['@id'], personId)
   if (path === '/' || path === '/about/') {
     assert.ok(types(page).includes('ProfilePage'))
     assert.equal(page.mainEntity['@id'], personId)
@@ -61,6 +67,8 @@ export function checkGraph(graph, { url, path, site, title, description, vocab }
   if (path !== '/') {
     const trail = nodes.get(page.breadcrumb['@id'])
     assert.equal(trail['@type'], 'BreadcrumbList')
+    assert.equal(trail.itemListElement[0].name, website.name)
+    assert.equal(trail.itemListElement[0].item, site.url)
     trail.itemListElement.forEach((item, i) => assert.equal(item.position, i + 1))
     assert.equal(trail.itemListElement.at(-1).item, url)
   }

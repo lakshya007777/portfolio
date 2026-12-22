@@ -10,6 +10,7 @@ const author = ref('#person')
 const person = {
   '@type': 'Person', ...author,
   name: site.displayName, alternateName: [site.alternateName, site.handle],
+  givenName: site.givenName, additionalName: site.additionalName, familyName: site.familyName,
   disambiguatingDescription: profileSummary,
   description: bio, url: site.url, jobTitle: site.role,
   image: absolute('/portrait.webp'),
@@ -25,8 +26,9 @@ const person = {
   sameAs: profileUrls,
 }
 const website = {
-  '@type': 'WebSite', ...ref('#website'), name: site.displayName + ' Portfolio',
-  alternateName: 'lakshyasingh.dev', url: site.url, author, publisher: author, inLanguage: 'en',
+  '@type': 'WebSite', ...ref('#website'), name: site.alternateName,
+  alternateName: [site.displayName, new URL(site.url).hostname.replace(/^www\./, '')],
+  url: site.url, author, publisher: author, inLanguage: 'en',
 }
 
 function software(p: Project) {
@@ -56,7 +58,7 @@ function graphFor(page: Page, keywords: string[], image: string, dateModified?: 
   const article = !!project || blog
   const type = path === '/' ? 'ProfilePage' : path === '/about/' ? ['AboutPage', 'ProfilePage']
     : path === '/contact/' ? 'ContactPage' : path === '/projects/' ? 'CollectionPage' : 'WebPage'
-  const links = [['Home', '/'], ...(project ? [['Projects', '/projects/']] : []), [label, path]]
+  const links = [[website.name, '/'], ...(project ? [['Projects', '/projects/']] : []), [label, path]]
   const breadcrumb = {
     '@type': 'BreadcrumbList', ...ref(path + '#breadcrumbs'),
     itemListElement: links.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(href) })),
@@ -107,6 +109,7 @@ function renderPage(page: Page) {
   const head = renderToStaticMarkup(<>
     <title>{title}</title>
     <link rel="canonical" href={url} />
+    {article && <link rel="author" href={absolute('/about/')} />}
     {(path === '/' || path === '/about/') && profileUrls.map(href => <link key={href} rel="me" href={href} />)}
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords.join(', ')} />
@@ -138,10 +141,11 @@ export const rendered = [home, ...pages].map(renderPage)
 
 const link = (name: string, href: string) => '[' + name + '](' + absolute(href) + ')'
 export const overview = [
-  '# ' + site.displayName, '', '> ' + profileSummary, '',
+  '# ' + website.name, '', '> ' + profileSummary, '',
   '## Profile', '',
-  '- ' + link('Official portfolio', site.url),
+  '- ' + link(website.name + '’s portfolio', site.url),
   '- ' + link('About ' + site.alternateName, '/about/') + ' · Profile updated ' + profileUpdated,
+  '- ' + link('How I built lakshyasingh.dev', '/about/#portfolio') + ' · ' + link('Portfolio source', site.github + '/portfolio'),
   '- ' + link('Education', '/about/#education') + ' · ' + education + ' at ' + campus,
   ...profiles.map(([name, url]) => '- ' + link(name, url)),
   '- Contact ' + site.displayName + ' via LinkedIn for freelance work.',

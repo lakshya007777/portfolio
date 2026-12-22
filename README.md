@@ -1,6 +1,8 @@
-# Lakshya Kumar Singh’s portfolio
+# Lakshya Singh’s portfolio
 
-[lakshyasingh.dev](https://www.lakshyasingh.dev/) is my official portfolio. I’m Lakshya Kumar Singh, a web developer and UI designer from Madhubani, Bihar, studying Computer Science and Business Systems at Techno Main Salt Lake in Kolkata. My projects include [Fairness Audit](https://github.com/lakshya007777/FairnessAudit) and [Deadline Guardian AI](https://github.com/lakshya007777/Deadline-guardian).
+I’m [Lakshya Kumar Singh](https://www.lakshyasingh.dev/about/), a web developer and UI designer from Madhubani, Bihar. I study Computer Science and Business Systems at Techno Main Salt Lake in Kolkata. I use **Lakshya Singh** on [my portfolio](https://www.lakshyasingh.dev/) and LinkedIn.
+
+Two projects you can try or inspect directly are [Fairness Audit](https://www.lakshyasingh.dev/projects/fairness-audit/), a Python toolkit for comparing predictions across groups, and [Deadline Guardian AI](https://www.lakshyasingh.dev/projects/deadline-guardian-ai/), a React planner for coursework. Their source code is available in [FairnessAudit](https://github.com/lakshya007777/FairnessAudit) and [Deadline-guardian](https://github.com/lakshya007777/Deadline-guardian).
 
 You’ll find me as [@lakshya007777 on GitHub](https://github.com/lakshya007777), [@lakshya007777 on Instagram](https://www.instagram.com/lakshya007777/) and [Lakshya Singh on LinkedIn](https://www.linkedin.com/in/lakshya-singh-3509a4381).
 

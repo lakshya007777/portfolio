@@ -7,8 +7,8 @@ export function HeroIntro({ showAll }: { showAll: () => void }) {
     <div className="intro">
       <p className="availability"><span /> Available for freelance</p>
       <p className="hello">Hey, I’m</p>
-      <h1>Lakshya <br />Kumar Singh<span>.</span></h1>
-      <p className="bio">I’m a web developer and UI designer from {site.hometown}. I’m a {year}-year {degree} {abbreviation} student at {college} in {city}.</p>
+      <h1>{site.givenName} <br />{site.familyName}<span>.</span></h1>
+      <p className="bio">I’m a web developer and UI designer from {site.hometown}. I’m in my {year} year of {degree} {abbreviation} at {college} in {city}.</p>
       <div className="actions">
         <a className="btn primary" href="#works" onClick={showAll}>View my work <ArrowDown size={17} /></a>
         {site.resumeUrl && <a className="btn outline" href={site.resumeUrl} download aria-label="Download résumé"><Download size={17} /><span><span className="download-label">Download </span>résumé</span></a>}
