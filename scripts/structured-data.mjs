@@ -102,7 +102,12 @@ export function checkGraph(graph, { url, path, site, title, description, vocab }
   }
   for (const node of entries) {
     assert.ok(node['@id'].startsWith(site.url))
-    if (node !== person && node['@type'] !== 'BreadcrumbList') assert.equal(node.author['@id'], personId)
+    if (node['@type'] === 'SoftwareSourceCode' && node.contributor) {
+      assert.equal(node.contributor['@id'], personId)
+      assert.equal(node.author, undefined)
+    } else if (node !== person && node['@type'] !== 'BreadcrumbList') {
+      assert.equal(node.author['@id'], personId)
+    }
     walk(node)
   }
 }

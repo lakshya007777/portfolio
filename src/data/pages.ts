@@ -45,14 +45,14 @@ export const pages: Page[] = [
   {
     path: '/about/', label: 'About', heading: 'About ' + site.alternateName, modified: profileUpdated,
     title: `${site.alternateName} | Web Developer from ${site.hometown}`,
-    description: `${site.alternateName} (${site.displayName}) is a web developer from ${site.hometown}. He built Fairness Audit and Deadline Guardian AI. Find his code on GitHub.`,
+    description: `${site.alternateName} (${site.displayName}) is a web developer from ${site.hometown}. He built Deadline Guardian AI and contributed to Fairness Audit.`,
     lead: `I’m ${site.displayName}, a web developer and UI designer from ${site.hometown}. I study at ${site.education.college} in ${site.education.city}. I go by ${site.alternateName} on LinkedIn and share my code as @${site.handle} on GitHub.`,
     sections: [
       { id: 'education', title: 'Where I study', text: educationIntro + ' I started programming in C and C++ before moving to web development.', links: [educationLink] },
       { title: 'What I build', text: 'I design interfaces in Figma and build web apps with React and TypeScript. I also make 2D games in JavaScript. I like projects that start with a question I can test, like whether my aim actually improves after a week of practice.', links: [['Explore my skills', '/skills/'], ['How I built Bumble bEEs', '/projects/bumble-bees/']] },
       ...profileProjects.map(p => ({
         id: p.slug, title: p.title, text: p.evidence.summary,
-        links: [['Read the case study', projectPath(p)], [p.evidence.label, sourceLink(p)]],
+        links: [['Read the case study', projectPath(p)], ...(p.contribution ? [['My contribution on GitHub', p.contribution.url]] : []), [p.evidence.label, sourceLink(p)]],
       })),
       { title: 'Hackathon participation', text: 'I worked on Fairness Audit for the Build with AI Solution Challenge 2026. I also took part in TechSprint and Vibe2Ship.', links: [['My LinkedIn recap', site.participationPost], ['Hackathon records', '/achievements/']] },
       {
@@ -103,7 +103,7 @@ export const pages: Page[] = [
     lead: 'I’m ' + site.displayName + '. I took part in TechSprint, the Build with AI Solution Challenge and Vibe2Ship. Here’s where you can find my participation records and code.',
     sections: [
       { title: 'TechSprint Hackathon', text: 'Google Developer Groups on Campus issued my certificate of participation in January 2026. I list it under Licenses & Certifications on LinkedIn.', links: [['View my LinkedIn profile', site.linkedin]] },
-      { title: 'Build with AI Solution Challenge 2026', text: 'My Fairness Audit project asks whether an accurate model makes more mistakes for some groups than others. The backend connects the analysis to an explanation step and lets the user export a report for review.', links: [['Read the case study', '/projects/fairness-audit/'], ['See the challenge reference in the API', site.github + '/FairnessAudit/blob/main/backend/main.py']] },
+      { title: 'Build with AI Solution Challenge 2026', text: 'Our team worked on Fairness Audit to check whether an accurate model makes more mistakes for some groups than others. The backend connects the analysis to an explanation step and lets the user export a report for review.', links: [['Read the case study', '/projects/fairness-audit/'], ['See the challenge reference in the API', site.github + '/FairnessAudit/blob/main/backend/main.py']] },
       { title: 'Vibe2Ship', text: 'I also participated in the Vibe2Ship coding hackathon. I shared a recap of that event and the Build with AI Solution Challenge together on LinkedIn.', links: [['Read my participation post', site.participationPost]] },
     ],
   },
@@ -145,9 +145,13 @@ export const pages: Page[] = [
   ...projects.map((project): Page => ({
     path: projectPath(project), label: project.title, heading: project.title, project,
     title: project.title + ' Case Study | ' + site.displayName,
-    description: project.description + ' A project by ' + site.displayName + '.',
+    description: project.description + ' Case study by ' + site.displayName + '.',
     lead: project.description,
     sections: [
+      ...(project.contribution ? [{
+        title: 'My contribution', text: project.contribution.text,
+        links: [['My commit in the team repository', project.contribution.url]],
+      }] : []),
       { title: 'The problem', text: project.challenge },
       { title: 'How it works', text: project.solution },
       { title: 'Architecture', text: project.architecture, links: project.repo && !project.evidence

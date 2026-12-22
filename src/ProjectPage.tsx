@@ -28,7 +28,7 @@ export function DetailPage({ page }: { page: Page }) {
       <main id="main" className="wrap case">
         <article>
           {(project || blog) && <p className="byline">
-            {project ? 'Project' : 'Engineering notes'} by <a href="/about/" rel="author">{site.displayName}</a>
+            {project ? 'Case study' : 'Engineering notes'} by <a href="/about/" rel="author">{site.displayName}</a>
             {' · '}<a href={site.github} rel="me">@{site.handle}</a>
           </p>}
           <h1>{page.heading}<span>.</span></h1>
@@ -62,7 +62,7 @@ export function DetailPage({ page }: { page: Page }) {
           ))}
           {project && <div className="actions">
             {project.demo && <a className="btn primary" href={project.demo}>{demoLabel(project)} <ArrowUpRight size={17} /></a>}
-            {project.repo && <a className="btn outline" href={repository(project)}><Github size={17} /> View source</a>}
+            {project.repo && <a className="btn outline" href={repository(project)}><Github size={17} /> {project.contribution ? 'View my fork' : 'View source'}</a>}
             <a className="inline-link" href="/#works">All projects</a>
           </div>}
         </article>

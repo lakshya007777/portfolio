@@ -67,6 +67,7 @@ for (const name of [site.displayName, site.alternateName, '@' + site.handle, ...
 }
 for (const p of projects) assert.ok(full.includes(p.architecture) && full.includes(p.implementation))
 const examples = projects.filter(p => p.evidence)
+assert.ok(examples.find(p => p.slug === 'fairness-audit')?.contribution?.url)
 for (const slug of ['deadline-guardian-ai', 'fairness-audit']) assert.ok(examples.some(p => p.slug === slug))
 for (const p of examples) {
   assert.match(p.evidence.commit, /^[0-9a-f]{40}$/)
@@ -196,6 +197,10 @@ for (const { path, url } of rendered) {
     const study = '/projects/' + p.slug + '/'
     const source = site.github + '/' + p.repo + '/blob/' + p.evidence.commit + '/' + p.source + '#' + p.evidence.lines
     const codeId = new URL(study + '#code', base).href
+    if (p.contribution && (path === study || path === '/about/')) {
+      one('a', 'href', p.contribution.url)
+      assert.ok(overview.includes(p.contribution.url) && full.includes(p.contribution.url))
+    }
     if (path === '/about/') {
       const section = one('section', 'id', p.slug)
       const hrefs = [...walk(section)].filter(n => n.tagName === 'a').map(n => attributes(n).href)
@@ -211,7 +216,8 @@ for (const { path, url } of rendered) {
       const code = graphNode(codeId)
       assert.equal(code.citation, source)
       assert.equal(code.codeRepository, site.github + '/' + p.repo)
-      assert.equal(code.author['@id'], base + '#person')
+      const role = p.contribution ? 'contributor' : 'author'
+      assert.equal(code[role]['@id'], base + '#person')
     }
   }
   const anchors = nodes.map(n => attributes(n).id).filter(Boolean)

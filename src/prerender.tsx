@@ -37,7 +37,8 @@ function software(p: Project) {
   const code = {
     '@type': 'SoftwareSourceCode', ...ref(path + '#code'),
     name: p.title, description: p.description, url: source ? absolute(path) : p.demo,
-    image: absolute(p.image), author, keywords: p.stack,
+    image: absolute(p.image), keywords: p.stack,
+    ...(p.contribution ? { contributor: author } : { author }),
     ...(source && { codeRepository: source }),
     ...(p.evidence && { citation: sourceLink(p) }),
     ...(source && p.demo && { targetProduct: ref(path + '#app') }),
@@ -153,10 +154,15 @@ export const overview = [
   '- ' + link('Download résumé', site.resumeUrl), '',
   '## Skills', '', ...site.skills.map(([title, ...items]) => '- ' + title + ' — ' + items.join(', ')), '',
   '## Portfolio pages', '', ...site.pages.map(([name, url]) => '- ' + link(name, url)), '',
-  '## Projects by ' + site.displayName, '',
+  '## Project case studies by ' + site.displayName, '',
   ...projects.map(p => {
     const source = repository(p)
-    const links = [source && link('Repository', source), p.evidence && link(p.evidence.label, sourceLink(p)), p.demo && link(source ? 'Demo' : 'Website', p.demo)]
+    const links = [
+      source && link(p.contribution ? 'GitHub fork' : 'Repository', source),
+      p.contribution && link(site.displayName + '’s contribution', p.contribution.url),
+      p.evidence && link(p.evidence.label, sourceLink(p)),
+      p.demo && link(source ? 'Demo' : 'Website', p.demo),
+    ]
     return '- ' + link(p.title, projectPath(p)) + ' — ' + p.description + ' ' + links.filter(Boolean).join(' · ')
   }),
   '', '## Further reading', '', '- ' + link('Expanded portfolio in Markdown', '/llms-full.txt'), '',

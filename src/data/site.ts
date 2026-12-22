@@ -9,6 +9,7 @@ export type Project = {
   alt: string
   height: number
   caseUpdated?: string
+  contribution?: { text: string; url: string }
   architecture: string
   privacy: string
   next: string
@@ -70,7 +71,7 @@ export const site = {
   ],
   milestones: [
     ['Oct 2025', 'Sharing my work on GitHub', 'I published an early portfolio project on GitHub. It gave me a place to share my experiments with web design.', 'samarth-portfolio-of-mine'],
-    ['Apr 2026', 'Fairness Audit', 'I published a Python project for examining differences in how machine learning models treat groups of people.', 'FairnessAudit'],
+    ['Apr 2026', 'Fairness Audit', 'I contributed to a team project that compares model predictions across groups. I wrote the introduction for our GitHub README.', 'FairnessAudit'],
     ['May 2026', 'Two takes on frontend design', 'I worked on a streaming landing page and a stopwatch with live weather. Each gave me a different challenge in responsive layout and typography.', 'StopWatch'],
     ['Jun 2026', 'Bumble bEEs', 'I turned my aim practice into a browser game with timed rounds, a survival mode and accuracy tracking.', 'Bumble-bees-game'],
     ['Jun 2026', 'Deadline Guardian AI', 'I brought task priorities, time estimates and subtasks into a single React dashboard.', 'Deadline-guardian'],
@@ -92,7 +93,7 @@ export const professionalProfiles = [
 ]
 export const profiles = [...professionalProfiles, ['Instagram · @' + site.handle, site.instagram]]
 export const profileUrls = profiles.map(([, url]) => url)
-export const profileSummary = `${bio} He publishes Fairness Audit and Deadline Guardian AI on GitHub as @${site.handle}.`
+export const profileSummary = `${bio} He built Deadline Guardian AI and contributed to Fairness Audit on GitHub as @${site.handle}.`
 export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
 export const repository = (project: Project) => project.repo ? site.github + '/' + project.repo : undefined
 export function sourceLink(project: RepositoryProject) {
@@ -141,11 +142,15 @@ export const projects: Project[] = [
     created: '2026-04-28',
     source: 'backend/app/api/routes.py',
     caseUpdated: '2026-12-22',
+    contribution: {
+      text: 'I worked on Fairness Audit with a team for the Build with AI Solution Challenge 2026. I wrote the README introduction explaining what the toolkit checks and added the project logo. The source link below opens my fork.',
+      url: 'https://github.com/OneDev-Harsh/FairnessAudit/commit/7773d3c4aafc7adf25f847edd98f394d262c4f63',
+    },
     evidence: {
       commit: '93543706eb6ff949a5314ed6dcffedcba1af04c8',
       lines: 'L97-L141',
       label: 'Analysis logic on GitHub',
-      summary: 'I built Fairness Audit to investigate how a model’s predictions differ across groups. The Python API reports both an average fairness score and the highest severity it found, so a single warning stays visible even when the average looks good.',
+      summary: 'I contributed to Fairness Audit, a team project that compares model predictions across groups. I wrote the introduction to our README. The Python API reports both the average fairness score and the highest severity it found, so a warning stays visible even when the average looks good.',
     },
     architecture: 'A Next.js interface calls a Python API built with FastAPI. Separate routes load data, run the analysis, explain predictions and generate reports. This lets someone inspect a disparity before deciding whether to look at individual features or export the findings.',
     privacy: 'Start with a sample dataset. An uploaded table can contain identifiers or sensitive group labels. Remove unnecessary columns, check permission to use the data and review the report before sharing it.',
@@ -156,7 +161,7 @@ export const projects: Project[] = [
     challenge: 'An accurate model can still make more mistakes for one group than another. A single score can hide that difference.',
     solution: 'The audit compares fairness metrics across groups and visualizes disparities. Teams can export the results for closer review.',
     insight: 'Why show severity alongside an average?',
-    implementation: 'Suppose two fairness checks score 90 and 50. Fairness Audit reports an average of 70. If either check flags a high severity issue, the overall severity stays high. I kept those calculations separate so a reviewer can spot a problem that the average alone could hide.',
+    implementation: 'Suppose two fairness checks score 90 and 50. Fairness Audit reports an average of 70. If either check flags a high severity issue, the overall severity stays high. Keeping those calculations separate helps a reviewer spot a problem that the average alone could hide.',
   },
   {
     slug: 'bumble-bees',
