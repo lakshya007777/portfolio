@@ -1,4 +1,4 @@
-import { bio, campus, course, demoLabel, education, educationIntro, professionalProfiles, profiles, profileSummary, projectPath, projects, repository, site, type Project } from './site'
+import { bio, campus, course, demoLabel, education, educationIntro, professionalProfiles, profiles, projectPath, projects, repository, site, type Project } from './site'
 
 export const absolute = (path: string) => new URL(path, site.url).href
 export const updated = '2026-12-21'
@@ -40,16 +40,16 @@ const projectSummary = (project: Project): Section => ({
 const stopwatch = projects.find(p => p.slug === 'weather-stopwatch')!
 export const pages: Page[] = [
   {
-    path: '/about/', label: 'About', heading: 'About ' + site.displayName,
-    title: 'About Lakshya Kumar Singh | Developer from Madhubani, Bihar',
-    description: `${site.displayName} (@${site.handle}) is a web developer from ${site.hometown}. Explore his work on Fairness Audit and Deadline Guardian AI.`,
-    lead: profileSummary,
+    path: '/about/', label: 'About', heading: 'About ' + site.alternateName,
+    title: `${site.alternateName} | Web Developer from ${site.hometown}`,
+    description: `Meet ${site.alternateName}, a web developer and UI designer from ${site.hometown}. Explore his work on Fairness Audit and Deadline Guardian AI.`,
+    lead: `I’m ${site.displayName}, a web developer and UI designer from ${site.hometown}. I go by ${site.alternateName} on LinkedIn and @${site.handle} on GitHub and Instagram.`,
     sections: [
       { title: 'What I build', text: 'I design interfaces in Figma and build web apps with React and TypeScript. I also make 2D games in JavaScript. I like projects that start with a question I can test, like whether my aim actually improves after a week of practice.', links: [['Explore my skills', '/skills/'], ['How I built Bumble bEEs', '/projects/bumble-bees/']] },
       { title: 'Education', text: educationIntro + ' I started programming in C and C++ before moving to web development.' },
       { title: 'My AI projects', text: 'I built Deadline Guardian AI to help decide which tasks to tackle first. In Fairness Audit, I worked on a different kind of decision. How can someone tell when a model makes more mistakes for one group than another?', links: projects.filter(p => p.category.includes('AI')).map(p => [p.title, projectPath(p)]) },
       { title: 'Hackathon participation', text: 'I took part in TechSprint, the Build with AI Solution Challenge 2026 and Vibe2Ship. My profile lists the TechSprint participation certificate from Google Developer Groups on Campus.', links: [['Hackathon records', '/achievements/']] },
-      { title: 'Official profiles', text: `I publish my portfolio at lakshyasingh.dev and my code on GitHub. For a project or freelance inquiry, message me on LinkedIn, where I go by ${site.alternateName}.`, links: profiles },
+      { title: 'Official profiles', text: 'You can explore my code on GitHub or message me on LinkedIn about a project or freelance work.', links: profiles },
     ],
   },
   {

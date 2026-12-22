@@ -76,14 +76,14 @@ export const course = `${degree} ${abbreviation}`
 export const education = `${degree} in ${program} (${abbreviation}), ${year} year`
 export const campus = `${college}, ${area}, ${city}`
 export const educationIntro = `I’m in my ${year} year of a ${degree} in ${program} (${abbreviation}) at ${college}. My campus is in ${area}, ${city}.`
-export const bio = `${site.displayName} is a web developer from ${site.hometown}. He’s a ${year}-year ${course} student at ${college} in ${area}, ${city}.`
+export const bio = `${site.displayName}, also known as ${site.alternateName}, is a web developer from ${site.hometown} and a ${year}-year ${course} student at ${college}, ${city}.`
 export const professionalProfiles = [
   ['GitHub · @' + site.handle, site.github],
   ['LinkedIn · ' + site.alternateName, site.linkedin],
 ]
 export const profiles = [...professionalProfiles, ['Instagram · @' + site.handle, site.instagram]]
 export const profileUrls = profiles.map(([, url]) => url)
-export const profileSummary = `${site.displayName} is a web developer and UI designer from ${site.hometown}. He built Fairness Audit and Deadline Guardian AI and uses @${site.handle} on GitHub and Instagram.`
+export const profileSummary = `${site.displayName} is a web developer and UI designer from ${site.hometown}. He goes by ${site.alternateName} on LinkedIn and @${site.handle} on GitHub and Instagram. His projects include Fairness Audit and Deadline Guardian AI.`
 export const projectPath = (project: Project) => '/projects/' + project.slug + '/'
 export const repository = (project: Project) => project.repo ? site.github + '/' + project.repo : undefined
 export const demoLabel = (project: Project) => project.repo ? 'Live demo' : 'Visit website'

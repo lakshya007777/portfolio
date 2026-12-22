@@ -11,7 +11,7 @@ export function About() {
       <div className="wrap">
         <h2>About Me</h2>
         <p className="about-intro">
-          {site.displayName} is a web developer and UI designer from {site.hometown}.
+          {site.displayName}, known as <a href={site.linkedin} rel="me noreferrer" target="_blank">{site.alternateName}</a> on LinkedIn, is a web developer and UI designer from {site.hometown}.
           He’s a {year}-year {degree} student in {program} ({abbreviation}) at {college} in {area}, {city}.
           He designs interfaces in Figma and builds web apps with React and TypeScript.
           His projects include <a href="/projects/fairness-audit/">Fairness Audit</a>, a Python tool for comparing model predictions across demographic groups,
@@ -19,7 +19,7 @@ export function About() {
         </p>
         <GitHubContributions />
         <div className="about-links">
-          <a className="inline-link" href="/about/">More about {site.displayName} <ArrowUpRight size={15} /></a>
+          <a className="inline-link" href="/about/">More about {site.alternateName} <ArrowUpRight size={15} /></a>
           <details className="game" onToggle={e => setPlay(e.currentTarget.open)}>
             <summary><Gamepad2 size={19} /> Take a Dino Game break <Plus size={17} /></summary>
             {play && <iframe src="https://wayou.github.io/t-rex-runner/" title="Dino Game" loading="lazy" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin" className="mt-4 h-52 w-full rounded-xl bg-white" />}

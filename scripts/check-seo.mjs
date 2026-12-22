@@ -51,7 +51,7 @@ const overview = await read('llms.txt')
 const full = await read('llms-full.txt')
 for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) crawlable(base + file)
 const profileUrls = [site.github, site.linkedin, site.instagram]
-for (const name of [site.displayName, '@' + site.handle, ...profileUrls, site.hometown, site.education.college, site.education.program, ...sitemap]) {
+for (const name of [site.displayName, site.alternateName, '@' + site.handle, ...profileUrls, site.hometown, site.education.college, site.education.program, ...sitemap]) {
   for (const md of [overview, full]) assert.ok(md.includes(name), 'Missing from Markdown: ' + name)
 }
 for (const p of projects) assert.ok(full.includes(p.architecture) && full.includes(p.implementation))
@@ -115,6 +115,18 @@ for (const { path, url } of rendered) {
   assert.ok(content(one('h1')).trim())
   const title = content(one('title'))
   const description = meta('description')
+  if (path === '/' || path === '/about/') {
+    const primaryName = path === '/' ? site.displayName : site.alternateName
+    assert.ok(title.includes(primaryName) && content(one('h1')).includes(primaryName), path + ' missing profile name')
+    if (path === '/about/') assert.ok(title.includes(site.hometown), 'Missing hometown in About title')
+    for (const term of [site.alternateName, site.hometown]) {
+      assert.ok(description.includes(term), path + ' missing ' + term + ' in description')
+    }
+    const intro = one('p', 'class', path === '/' ? 'about-intro' : 'case-lead')
+    for (const term of [site.displayName, site.alternateName, site.hometown]) {
+      assert.ok(content(intro).includes(term), path + ' missing ' + term + ' in visible biography')
+    }
+  }
   for (const [k,v] of Object.entries({ title, description })) {
     assert.ok(!unique[k].has(v), 'Duplicate ' + k + ' at ' + path)
     unique[k].add(v)
